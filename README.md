@@ -15,7 +15,3 @@ TODO: melhorar essa bomba
 - criar arquivo .env e popular ele
 - configurar docker + dbeaver
 
-# Deployment
-
-- Vercel: front + back
-- Supabase: banco de dados
