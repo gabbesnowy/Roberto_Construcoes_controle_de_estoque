@@ -1,7 +1,7 @@
 # DEC 001: Hospedagem
 `Data:`16/11/2026
 `Assunto:`Hospedagem
-`Status:` Não definido
+`Status:` Aceito
 
 ## Contexto
 Precisamos se uma maneira de hospedar a aplicação, existe uma maquina muito fraca no local que possa hospedar a aplicação, configurar essa maquina vai requerir muito tempo e conhecimento sobre o sistema operacional linux, sem garantias que ela irá funcionar bem. Alternativamente podemos utilizar provedores de AWS para hospedagem.
@@ -15,3 +15,6 @@ Utilizar vercel e supabase para hospedar a aplicação
 Ou
 
 Tentar configuração de maquina
+
+# Proposta de Solução:
+Deixar a aplicação pronta para o deploy e tentar deploy local em paralelo.
