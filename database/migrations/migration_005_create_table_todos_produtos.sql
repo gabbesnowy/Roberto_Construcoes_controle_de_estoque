@@ -2,9 +2,9 @@
 -- Criação da tabela todos_produtos
 
 CREATE TABLE todos_produtos (
-    id_todos_produtos BIGINT GENERATED ALWAYS AS IDENTITY,
-    id_eletricos BIGINT,
-    id_hidraulica BIGINT,
+    produto_id BIGINT GENERATED ALWAYS AS IDENTITY,
+    produto_eletrico_id BIGINT UNIQUE,
+    produto_hidraulico_id BIGINT UNIQUE,
     nome VARCHAR(50) NOT NULL,
     descricao VARCHAR(300) NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
@@ -13,18 +13,18 @@ CREATE TABLE todos_produtos (
         PRIMARY KEY (id_todos_produtos),
 
     CONSTRAINT fk_todos_produtos_eletrico 
-        FOREIGN KEY (id_eletricos) 
+        FOREIGN KEY (produto_eletrico_id) 
         REFERENCES produtos_eletricos(produto_eletrico_id) 
-        ON DELETE CASCADE,
+        ON DELETE RESTRICT,
 
     CONSTRAINT fk_todos_produtos_hidraulico 
-        FOREIGN KEY (id_hidraulica) 
+        FOREIGN KEY (produto_hidraulico_id) 
         REFERENCES produtos_hidraulicos(produto_hidraulico_id) 
-        ON DELETE CASCADE,
+        ON DELETE RESTRICT,
 
     CONSTRAINT chk_origem_produto 
         CHECK (
-            (id_eletricos IS NOT NULL AND id_hidraulica IS NULL) OR 
-            (id_eletricos IS NULL AND id_hidraulica IS NOT NULL)
+            (produto_eletrico_id IS NOT NULL AND produto_hidraulico_id IS NULL) OR 
+            (produto_eletrico_id IS NULL AND produto_hidraulico_id IS NOT NULL)
         )
 );

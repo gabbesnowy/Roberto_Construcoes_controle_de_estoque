@@ -7,6 +7,6 @@ CREATE TABLE produtos_hidraulicos(
     descricao VARCHAR(300) UNIQUE NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
 
-    CONSTRAINT pk_todos_produtos_id 
-        PRIMARY KEY (todos_produtos_id),
+    CONSTRAINT pk_prduto_hidraulico_id 
+        PRIMARY KEY (produto_hidraulico_id)
 );
