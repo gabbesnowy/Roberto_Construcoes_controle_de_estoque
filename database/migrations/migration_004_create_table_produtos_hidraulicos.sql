@@ -7,6 +7,11 @@ CREATE TABLE produtos_hidraulicos(
     descricao VARCHAR(300) UNIQUE NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
 
-    CONSTRAINT pk_produto_hidraulico_id
-        PRIMARY KEY (produto_hidraulico_id)
+    CONSTRAINT pk_todos_produtos_id 
+        PRIMARY KEY (todos_produtos_id),
+
+    CONSTRAINT fk_todos_produtos_hidraulico 
+        FOREIGN KEY (produto_hidraulico_id) 
+        REFERENCES produtos_hidraulicos(produto_hidraulico_id) 
+        ON DELETE CASCADE
 );
