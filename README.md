@@ -1,7 +1,6 @@
 # Controle_de_estoque
+Todo melhorar readme
 Nome placeholer, projeto para controle de estoque
-
-# Software propietário.
 
 # Requisições
 
@@ -10,8 +9,18 @@ Nome placeholer, projeto para controle de estoque
 - dbeaver
 
 # Configurar ambiente
-TODO: melhorar essa bomba
-- ativar venv python
-- criar arquivo .env e popular ele
-- configurar docker + dbeaver
 
+Documentação atual ainda não suporta venv's
+
+1. Criar arquivo .env e popular com os conteúdos de .env.example
+2. Subir container docker:
+```text
+docker compose up -d
+```
+Validar se o container está em pé:
+```text
+docker ps
+```
+3. Criar conexões com o banco de dados através do dbeaver
+4. configurar ambiente virtual python
+# Software propietário, todos direitos reservados.
