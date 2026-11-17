@@ -4,7 +4,7 @@
 
 CREATE TABLE administradores(
     administradores_id BIGINT GENERATED ALWAYS AS IDENTITY,
-    nome VARCHAR(30) NOT NULL,
+    nome VARCHAR(30) UNIQUE NOT NULL,
     senha VARCHAR(300) NOT NULL,
 
     CONSTRAINT pk_adiministradores_id
