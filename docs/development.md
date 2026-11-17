@@ -112,7 +112,7 @@ todo: add blibliotecas a eambientação venv
 - PostgreSQL
 
 Modelo do banco de dados (não completo)
-
+```text
 +-------------------------------+       +------------------------------+
 |       eletricos               |       |      hidraulica              |
 +-------------------------------+       +------------------------------+
@@ -138,5 +138,5 @@ Modelo do banco de dados (não completo)
             | descricao             VARCHAR |
             | quantidade           SMALLINT |
             +-------------------------------+
-
+```
 todo: add modelo logico em ascii
