@@ -1,5 +1,17 @@
 # Guia de desenvolvimento
 
+## Branches
+Como criar e utilizar cada branch:
+- `main` codigo estável, merger somente atraves de PR's
+- `dev` codigo em desenvolvimento, branch para testes gerais
+- `feat-front-*` branch nova para features de frontend
+- `feat-back-*` branch nova para features de backend
+- `fix-*` para fixes especificos que podem comprometer a code base
+
+## Commits
+Usamamos conventional commits
+
+
 # Fluxo de aplicação
 ```text
      ┌─────────┐     
@@ -93,5 +105,8 @@ todo: add blibliotecas a eambientação venv
 # Banco de dados
 
 - PostgreSQL
+
+Modelo do banco de dados (não completo)
+
 
 todo: add modelo logico em ascii
