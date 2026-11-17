@@ -7,10 +7,10 @@ Como criar e utilizar cada branch:
 - `feat-front-*` branch nova para features de frontend
 - `feat-back-*` branch nova para features de backend
 - `fix-*` para fixes especificos que podem comprometer a code base
+- `docs` para modificar documentação presente na main
 
 ## Commits
 Usamamos conventional commits
-
 
 # Fluxo de aplicação
 ```text
