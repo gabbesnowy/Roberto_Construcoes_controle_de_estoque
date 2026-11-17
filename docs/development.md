@@ -12,6 +12,11 @@ Como criar e utilizar cada branch:
 ## Commits
 Usamamos conventional commits
 
+`feat:` Quando o codigo adiciona uma nova feature
+`fix:` Quando o codigo conserta um erro
+`docs:` Para adicionar/atualizar documentação
+`chore:` Para realizar uma chore
+
 # Fluxo de aplicação
 ```text
      ┌─────────┐     
