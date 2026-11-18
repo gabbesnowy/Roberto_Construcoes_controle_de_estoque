@@ -5,4 +5,4 @@
 -- estrutura antiga.
 
 CREATE DOMAIN quantidade_nao_negativa AS SMALLINT
-    CONSTRAINT quantidade_nao_negativa_check CHECK(VALUE >= 0);
+    CONSTRAINT quantidade_nao_negativa_check CHECK (VALUE >= 0);

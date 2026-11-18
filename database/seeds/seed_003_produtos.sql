@@ -6,7 +6,8 @@
 -- que pode ser visto com um select query
 
 INSERT INTO produtos (categoria_id, produto_nome, produto_descricao, quantidade) VALUES
-('1', 'hidraulico1', 'descrição1', '10'),
-('1', 'hidraulico2', 'descrição2', '20'),
-('2', 'eletrico1', 'descrição3', '0'),
-('3', 'madeira1', 'madeira2', '30');
+(1, 'hidraulico1', 'descrição1', 10),
+(1, 'hidraulico2', 'descrição2', 20),
+(2, 'eletrico1', 'descrição3', 0),
+(3, 'madeira1', 'madeira2', 30),
+(4, 'ferramenta1', 'ferramenta_muito_boa', 3);

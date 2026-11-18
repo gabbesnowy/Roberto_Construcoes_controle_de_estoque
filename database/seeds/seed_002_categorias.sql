@@ -3,4 +3,5 @@
 INSERT INTO categorias (categoria_nome) VALUES
 ('Hidraulicos'),
 ('Eletricos'),
-('Construções');
+('Construções'),
+('Ferramentas');

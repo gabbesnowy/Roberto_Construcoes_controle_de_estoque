@@ -7,10 +7,9 @@
 CREATE TABLE categorias (
     categoria_id SMALLINT GENERATED ALWAYS AS IDENTITY,
     categoria_nome VARCHAR(50) NOT NULL,
-    
+
     CONSTRAINT pk_categoria_id
         PRIMARY KEY (categoria_id),
-    -- Contraint unique aqui ao invés da tabela para melhor ecalabilidade e manuntenção
     CONSTRAINT uq_categoria_nome
         UNIQUE (categoria_nome)
 );

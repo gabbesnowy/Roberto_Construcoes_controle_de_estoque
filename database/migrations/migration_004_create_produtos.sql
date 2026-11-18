@@ -7,7 +7,7 @@ CREATE TABLE produtos (
     produto_id SMALLINT GENERATED ALWAYS AS IDENTITY,
     categoria_id SMALLINT NOT NULL,
     produto_nome VARCHAR(50) NOT NULL,
-    produto_descricao VARCHAR(300) NOT NULL,
+    produto_descricao VARCHAR(500) NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
     criado_em timestamptz NOT NULL DEFAULT NOW(),
 
@@ -18,5 +18,6 @@ CREATE TABLE produtos (
         UNIQUE (produto_nome),
     CONSTRAINT fk_categoria_id
         FOREIGN KEY (categoria_id) REFERENCES categorias (categoria_id)
+        ON DELETE RESTRICT ON UPDATE CASCADE
     
 );
