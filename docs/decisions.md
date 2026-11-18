@@ -37,3 +37,14 @@ Motivo: A única linguagen de programação disponivel pelo supabase, nossa BaaS
 PostgreSQL também é um otimo banco de dado escalavel, nossos desenvolvedores também tem
 experiência com o banco.
 
+# DEC 003: Mudar relacionamento no banco de dados
+- Data: 17/11/2026
+- Assunto: Banco de dados
+- Status: Não definido
+## Contexto
+Após melhor pesquisa foi descoberda uma melhor maneira de modelar o banco de dados, utilizando
+supertipos e subtipos. Realizar essa mudança agora seria de maior vantagem considerando o retrabalho vs estrutura escalavel
+
+## Solução proposta
+Manter a migrations atuais e começar a desenvolver o banco com o novo modelo, realizar essa muda
+

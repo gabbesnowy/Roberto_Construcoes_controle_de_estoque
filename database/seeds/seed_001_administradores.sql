@@ -1,5 +1,6 @@
--- SEEDS DE TESTER NÃO USAR EM PRODUÇÃO
+-- SEEDS DE TESTE NÃO USAR EM PRODUÇÃO
+-- senha não contem hash, não usar em prod
 -- variavel senha precisa ser em hash, para fins de teste essa senha não terá nenhum hash nela
-INSERT INTO administadores (nome, senha) VALUES
+INSERT INTO administradores (administrador_nome, senha) VALUES
     ('admin', 'senha_hash_muito_forte'),
     ('admin2', 'senha_hash_mais_forte_ainda');

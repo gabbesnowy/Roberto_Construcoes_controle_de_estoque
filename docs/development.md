@@ -12,6 +12,11 @@ Como criar e utilizar cada branch:
 ## Commits
 Usamamos conventional commits
 
+`feat:` Quando o codigo adiciona uma nova feature
+`fix:` Quando o codigo conserta um erro
+`docs:` Para adicionar/atualizar documentação
+`chore:` Para realizar uma chore
+
 # Fluxo de aplicação
 ```text
      ┌─────────┐     
@@ -106,7 +111,79 @@ todo: add blibliotecas a eambientação venv
 
 - PostgreSQL
 
+TODO: atualizar modelo
 Modelo do banco de dados (não completo)
+```text
+┌───────────────────────────────────────────────────────────────────────────────────┐
+│  administradores                                                                  │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  administrador_id    : SMALLINT      [PK, IDENTITY]                               │
+│  administrador_nome  : VARCHAR(30)   [NOT NULL, UNIQUE]                           │
+│  senha_hash          : VARCHAR(300)  [NOT NULL]                                   │
+│  criado_em           : TIMESTAMPTZ   [DEFAULT NOW()]                              │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  INDEX: idx_administrador_nome_lower (UNIQUE, LOWER(administrador_nome))          │
+└───────────────────────────────────────────────────────────────────────────────────┘
 
+┌───────────────────────────────────────────────────────────────────────────────────┐
+│  categorias                                                                       │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  categoria_id        : SMALLINT      [PK, IDENTITY]                               │
+│  categoria_nome      : VARCHAR(50)   [NOT NULL, UNIQUE]                           │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  INDEX: idx_categoria_nome_lower (UNIQUE, LOWER(categoria_nome))                  │
+└──────────────────────────────────────┬────────────────────────────────────────────┘
+                                       │ (1)
+                                       │
+                                       │ Relacionamento 1:N (categoria_id)
+                                       │ ON DELETE RESTRICT, ON UPDATE CASCADE
+                                       │
+                                       ▼ (N)
+┌───────────────────────────────────────────────────────────────────────────────────┐
+│  produtos                                                                         │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  produto_id          : SMALLINT                  [PK, IDENTITY]                   │
+│  categoria_id        : SMALLINT                  [NOT NULL, FK -> categorias]     │
+│  produto_nome        : VARCHAR(50)               [NOT NULL, UNIQUE]               │
+│  produto_descricao   : VARCHAR(500)              [NOT NULL]                       │
+│  quantidade          : quantidade_nao_negativa   [NOT NULL]                       │
+│  criado_em           : TIMESTAMPTZ               [NOT NULL, DEFAULT NOW()]        │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  INDEX: uq_produto_nome (UNIQUE, LOWER(produto_nome))                             │
+│  INDEX: idx_produtos_categoria_id                                                 │
+└───────────────────────────────────────────────────────────────────────────────────┘
 
+┌───────────────────────────────────────────────────────────────────────────────────┐
+│  DOMINIO / CUSTOM TYPE: quantidade_nao_negativa                                   │
+├───────────────────────────────────────────────────────────────────────────────────┤
+│  BASE TYPE: SMALLINT                                                              │
+│  CONSTRAINT: CHECK (VALUE >= 0)                                                   │
+└───────────────────────────────────────────────────────────────────────────────────┘
+```
 todo: add modelo logico em ascii
+
+# Fluxo de desenvolvimento
+
+```text
+            DESENVOLVIMENTO           
+                   │                  
+      ┌────────────┴────────────┐     
+      ▼                         ▼     
+ FRONT END                    BANCO   
+HTML/CSS/JS                 PostgreSQL
+      │                         │     
+      │                         ▼     
+      │                    SQLAlchemy 
+      │                         │     
+      └────────────┬────────────┘     
+                   ▼                  
+               BACK END               
+                FastAPI               
+                   │                  
+                   ▼                  
+              INTEGRAÇÃO              
+                   │                  
+                   ▼                  
+                TESTES                
+```
+### Sempre testar codigo antes de comitar
