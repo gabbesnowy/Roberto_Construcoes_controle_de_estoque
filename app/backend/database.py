@@ -1,0 +1,36 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker, DeclarativeBase
+from dotenv import load_dotenv
+import os
+
+# Carrega as variaveis do arquivo .env
+load_dotenv()
+
+# Monta o endpoint do banco de dados
+POSTGRES_USER = os.getenv("POSTGRES_USER")
+POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
+POSTGRES_DB = os.getenv("POSTGRES_DB")
+POSTGRES_PORT = os.getenv("POSTGRES_PORT")
+
+DATABASE_URL = (
+    f"postgresql+psycopg://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+    f"@localhost:{POSTGRES_PORT}/{POSTGRES_DB}"
+)
+
+# Cria o motor de conexão com o banco de dados
+engine = create_engine(DATABASE_URL)
+
+# Cria a sessão de conexão com o banco de dados
+SessionLocal = sessionmaker(bind=engine)
+
+# Base que todos os modelos vão herdar
+class Base(DeclarativeBase):
+    pass
+
+# Função que abre e fecha a sessão automaticamente (usada nas rotas)
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
