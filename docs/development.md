@@ -111,6 +111,7 @@ todo: add blibliotecas a eambientação venv
 
 - PostgreSQL
 
+TODO: atualizar modelo
 Modelo do banco de dados (não completo)
 ```text
 +-------------------------------+       +------------------------------+
@@ -140,3 +141,29 @@ Modelo do banco de dados (não completo)
             +-------------------------------+
 ```
 todo: add modelo logico em ascii
+
+# Fluxo de desenvolvimento
+
+```text
+            DESENVOLVIMENTO           
+                   │                  
+      ┌────────────┴────────────┐     
+      ▼                         ▼     
+ FRONT END                    BANCO   
+HTML/CSS/JS                 PostgreSQL
+      │                         │     
+      │                         ▼     
+      │                    SQLAlchemy 
+      │                         │     
+      └────────────┬────────────┘     
+                   ▼                  
+               BACK END               
+                FastAPI               
+                   │                  
+                   ▼                  
+              INTEGRAÇÃO              
+                   │                  
+                   ▼                  
+                TESTES                
+```
+### Sempre testar codigo antes de comitar
