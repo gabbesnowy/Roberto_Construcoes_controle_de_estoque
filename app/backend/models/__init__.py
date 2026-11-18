@@ -1,12 +1,12 @@
-from app.backend.models.administradores import Administrador, Administradores
-from app.backend.models.categorias import Categoria, Categorias
-from app.backend.models.produtos import Produto, Produtos
+from app.backend.models.administradores import Administradores, Administrador
+from app.backend.models.categorias import Categorias, Categoria
+from app.backend.models.produtos import Produtos, Produto
 
 __all__ = [
-    "Administrador",
     "Administradores",
-    "Categoria",
+    "Administrador",
     "Categorias",
-    "Produto",
+    "Categoria",
     "Produtos",
+    "Produto",
 ]
