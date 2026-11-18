@@ -5,8 +5,8 @@ CREATE TABLE todos_produtos (
     produto_id BIGINT GENERATED ALWAYS AS IDENTITY,
     produto_eletrico_id BIGINT UNIQUE,
     produto_hidraulico_id BIGINT UNIQUE,
-    nome VARCHAR(50) NOT NULL,
-    descricao VARCHAR(300) NOT NULL,
+    nome VARCHAR(50) UNIQUE NOT NULL,
+    descricao VARCHAR(300) UNIQUE NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
 
     CONSTRAINT pk_todos_produtos_id 

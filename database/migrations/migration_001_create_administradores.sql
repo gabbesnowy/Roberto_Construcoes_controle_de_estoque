@@ -4,9 +4,11 @@
 
 CREATE TABLE administradores(
     administrador_id BIGINT GENERATED ALWAYS AS IDENTITY,
-    nome VARCHAR(30) UNIQUE NOT NULL,
+    administrador_nome VARCHAR(30) NOT NULL,
     senha VARCHAR(300) NOT NULL,
 
-    CONSTRAINT pk_adiministradores_id
-        PRIMARY KEY (administradores_id)
+    CONSTRAINT pk_administradores_id
+        PRIMARY KEY (administrador_id),
+    CONSTRAINT uq_administrador_nome
+        UNIQUE (administrador_nome)
 );
