@@ -12,16 +12,17 @@ POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 POSTGRES_DB = os.getenv("POSTGRES_DB")
 POSTGRES_PORT = os.getenv("POSTGRES_PORT")
 
+# localhost por enquanto em ambient dev, modificar depois
 DATABASE_URL = (
     f"postgresql+psycopg://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
     f"@localhost:{POSTGRES_PORT}/{POSTGRES_DB}"
 )
 
 # Cria o motor de conexão com o banco de dados
-engine = create_engine(DATABASE_URL)
+engine = create_engine(DATABASE_URL, pool_pre_ping=True)
 
 # Cria a sessão de conexão com o banco de dados
-SessionLocal = sessionmaker(bind=engine)
+SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False)
 
 # Base que todos os modelos vão herdar
 class Base(DeclarativeBase):
