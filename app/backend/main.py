@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.backend.database import engine, Base
+# from app.backend.database import engine, Base
 
 from app.backend.models import administradores
 # add quando estiverem feitos
@@ -9,7 +9,7 @@ from app.backend.models import administradores
 
 # add routers aqui quando existirem
 
-Base.metadata.create_all(bind=engine)
+# Base.metadata.create_all(bind=engine) O schema passa a ser criado/versionado pelo alembic
 
 app = FastAPI(
     title="RCCdE_API", # Roberto Construções Controle de Estoque
