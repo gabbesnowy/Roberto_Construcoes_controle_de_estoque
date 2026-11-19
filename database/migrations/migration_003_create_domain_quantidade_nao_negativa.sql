@@ -4,5 +4,5 @@
 -- um constraint unique em na tabela 'produtos' seria melhor mas o design foi reciclado da
 -- estrutura antiga.
 
-CREATE DOMAIN quantidade_nao_negativa AS SMALLINT
+CREATE DOMAIN quantidade_nao_negativa AS BIGINT
     CONSTRAINT quantidade_nao_negativa_check CHECK (VALUE >= 0);
