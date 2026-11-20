@@ -1,29 +1,41 @@
+from typing import Annotated
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-from typing import List, Optional
 
 from app.backend.database import get_db
-from app.backend.models import Produtos, Categorias
+from app.backend.models import Categorias, Produtos
 from app.backend.schemas.produto_schema import (
     ProdutoCreate,
-    ProdutoUpdate,
     ProdutoResponse,
+    ProdutoUpdate,
 )
 
 router = APIRouter(prefix="/produtos", tags=["Produtos"])
 
+DbSession = Annotated[Session, Depends(get_db)]
+
 
 @router.post("", response_model=ProdutoResponse, status_code=status.HTTP_201_CREATED)
-def criar_produto(produto: ProdutoCreate, db: Session = Depends(get_db)):
-    categoria = db.query(Categorias).filter(Categorias.categoria_id == produto.categoria_id).first()
-    if not categoria:
+def criar_produto(produto: ProdutoCreate, db: DbSession):
+    categoria = (
+        db.query(Categorias)
+        .filter(Categorias.categoria_id == produto.categoria_id)
+        .first()
+    )
+    if categoria is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Categoria informada não existe.",
         )
 
-    existente = db.query(Produtos).filter(Produtos.produto_nome == produto.produto_nome).first()
-    if existente:
+    existente = (
+        db.query(Produtos)
+        .filter(Produtos.produto_nome == produto.produto_nome)
+        .first()
+    )
+    if existente is not None:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Produto com este nome já existe.",
@@ -36,17 +48,26 @@ def criar_produto(produto: ProdutoCreate, db: Session = Depends(get_db)):
         quantidade=produto.quantidade,
     )
     db.add(novo_produto)
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Não foi possível criar o produto. Verifique os dados informados.",
+        ) from None
     db.refresh(novo_produto)
     return novo_produto
 
 
-@router.get("", response_model=List[ProdutoResponse])
+@router.get("", response_model=list[ProdutoResponse])
 def listar_produtos(
-    busca: Optional[str] = Query(None, description="Busca por nome do produto"),
-    estoque_baixo: Optional[int] = Query(None, description="Filtra produtos com estoque menor ou igual ao valor"),
-    categoria_id: Optional[int] = Query(None, description="Filtra por categoria"),
-    db: Session = Depends(get_db),
+    db: DbSession,
+    busca: str | None = Query(None, description="Busca por nome do produto"),
+    estoque_baixo: int | None = Query(
+        None, description="Filtra produtos com estoque menor ou igual ao valor"
+    ),
+    categoria_id: int | None = Query(None, description="Filtra por categoria"),
 ):
     query = db.query(Produtos)
 
@@ -63,9 +84,9 @@ def listar_produtos(
 
 
 @router.get("/{produto_id}", response_model=ProdutoResponse)
-def obter_produto(produto_id: int, db: Session = Depends(get_db)):
+def obter_produto(produto_id: int, db: DbSession):
     prod = db.query(Produtos).filter(Produtos.produto_id == produto_id).first()
-    if not prod:
+    if prod is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Produto não encontrado.",
@@ -74,17 +95,23 @@ def obter_produto(produto_id: int, db: Session = Depends(get_db)):
 
 
 @router.put("/{produto_id}", response_model=ProdutoResponse)
-def atualizar_produto(produto_id: int, dados: ProdutoUpdate, db: Session = Depends(get_db)):
+def atualizar_produto(
+    produto_id: int, dados: ProdutoUpdate, db: DbSession
+):
     prod = db.query(Produtos).filter(Produtos.produto_id == produto_id).first()
-    if not prod:
+    if prod is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Produto não encontrado.",
         )
 
     if dados.categoria_id is not None:
-        cat = db.query(Categorias).filter(Categorias.categoria_id == dados.categoria_id).first()
-        if not cat:
+        cat = (
+            db.query(Categorias)
+            .filter(Categorias.categoria_id == dados.categoria_id)
+            .first()
+        )
+        if cat is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
                 detail="Categoria informada não existe.",
@@ -94,10 +121,13 @@ def atualizar_produto(produto_id: int, dados: ProdutoUpdate, db: Session = Depen
     if dados.produto_nome is not None:
         existente = (
             db.query(Produtos)
-            .filter(Produtos.produto_nome == dados.produto_nome, Produtos.produto_id != produto_id)
+            .filter(
+                Produtos.produto_nome == dados.produto_nome,
+                Produtos.produto_id != produto_id,
+            )
             .first()
         )
-        if existente:
+        if existente is not None:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail="Outro produto já utiliza este nome.",
@@ -110,34 +140,48 @@ def atualizar_produto(produto_id: int, dados: ProdutoUpdate, db: Session = Depen
     if dados.quantidade is not None:
         prod.quantidade = dados.quantidade
 
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Não foi possível atualizar o produto. Verifique os dados informados.",
+        ) from None
     db.refresh(prod)
     return prod
 
 
 @router.patch("/{produto_id}/quantidade", response_model=ProdutoResponse)
 def atualizar_quantidade_produto(
+    db: DbSession,
     produto_id: int,
     quantidade: int = Query(..., ge=0, description="Nova quantidade do produto"),
-    db: Session = Depends(get_db),
 ):
     prod = db.query(Produtos).filter(Produtos.produto_id == produto_id).first()
-    if not prod:
+    if prod is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Produto não encontrado.",
         )
 
     prod.quantidade = quantidade
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Quantidade inválida.",
+        ) from None
     db.refresh(prod)
     return prod
 
 
 @router.delete("/{produto_id}", status_code=status.HTTP_204_NO_CONTENT)
-def deletar_produto(produto_id: int, db: Session = Depends(get_db)):
+def deletar_produto(produto_id: int, db: DbSession):
     prod = db.query(Produtos).filter(Produtos.produto_id == produto_id).first()
-    if not prod:
+    if prod is None:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Produto não encontrado.",
@@ -145,4 +189,3 @@ def deletar_produto(produto_id: int, db: Session = Depends(get_db)):
 
     db.delete(prod)
     db.commit()
-    return None

@@ -10,7 +10,7 @@ from alembic.script import ScriptDirectory
 from sqlalchemy import inspect, text
 from sqlalchemy.exc import IntegrityError, OperationalError
 
-import app.backend.models 
+import app.backend.models  # noqa: F401  (registra os models no metadata)
 from app.backend.database import Base, engine
 
 ALEMBIC_INI = Path(__file__).resolve().parents[1] / "alembic.ini"
