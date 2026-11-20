@@ -141,3 +141,108 @@ def test_categoria_nome_unico(db):
     with pytest.raises(IntegrityError):
         db.commit()
     db.rollback()
+
+
+# ==========================================
+# Testes do Model: Produtos
+# ==========================================
+
+def test_criar_produto_com_sucesso(db):
+    cat = Categorias(categoria_nome="Ferragens")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    prod = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Prego 2x12",
+        produto_descricao="Pacote com 1kg de pregos de aço",
+        quantidade=50,
+    )
+    db.add(prod)
+    db.commit()
+    db.refresh(prod)
+
+    assert prod.produto_id is not None
+    assert prod.categoria_id == cat.categoria_id
+    assert prod.produto_nome == "Prego 2x12"
+    assert prod.quantidade == 50
+
+
+def test_produto_nome_unico(db):
+    cat = Categorias(categoria_nome="Pintura")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    prod1 = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Tinta Acrílica Branca 18L",
+        produto_descricao="Lata de tinta fosca",
+        quantidade=10,
+    )
+    db.add(prod1)
+    db.commit()
+
+    prod2 = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Tinta Acrílica Branca 18L",
+        produto_descricao="Outra lata igual",
+        quantidade=5,
+    )
+    db.add(prod2)
+
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
+
+
+def test_produto_quantidade_nao_negativa(db):
+    cat = Categorias(categoria_nome="Ferramentas")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    prod = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Martelo",
+        produto_descricao="Martelo 500g",
+        quantidade=-1,
+    )
+    db.add(prod)
+
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
+
+
+def test_produto_quantidade_default_zero(db):
+    cat = Categorias(categoria_nome="Madeiras")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    prod = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Tábua de Pinus",
+        produto_descricao="Tábua aparelhada 3m",
+    )
+    db.add(prod)
+    db.commit()
+    db.refresh(prod)
+
+    assert prod.quantidade == 0
+
+
+def test_produto_categoria_inexistente_falha(db):
+    prod = Produtos(
+        categoria_id=9999,  # Categoria que não existe
+        produto_nome="Produto Sem Categoria",
+        produto_descricao="Teste de Foreign Key",
+        quantidade=10,
+    )
+    db.add(prod)
+
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
