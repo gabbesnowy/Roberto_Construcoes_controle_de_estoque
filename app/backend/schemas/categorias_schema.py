@@ -1,8 +1,10 @@
-from pydantic import BaseModel, Field, ConfigDict
-from typing import Optional
+from pydantic import BaseModel, ConfigDict, Field
+
 
 class CategoriaBase(BaseModel):
-    categoria_nome: str = Field(..., max_length=50, description="Nome da categoria")
+    categoria_nome: str = Field(
+        ..., min_length=1, max_length=50, description="Nome da categoria"
+    )
 
 
 class CategoriaCreate(CategoriaBase):
@@ -10,7 +12,9 @@ class CategoriaCreate(CategoriaBase):
 
 
 class CategoriaUpdate(BaseModel):
-    categoria_nome: Optional[str] = Field(None, max_length=50, description="Nome da categoria")
+    categoria_nome: str | None = Field(
+        None, min_length=1, max_length=50, description="Nome da categoria"
+    )
 
 
 class CategoriaResponse(CategoriaBase):

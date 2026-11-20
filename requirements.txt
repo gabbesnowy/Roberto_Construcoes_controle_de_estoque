@@ -18,7 +18,8 @@ python-dotenv>=1.0,<2.0
 # Autenticacao e algoritmos hash
 bcrypt>=4.2,<6.0            
 pyjwt>=2.15.0,<3.0           
-python-multipart>=0.0.31,<1.0  
+python-multipart>=0.0.31,<1.0
+pwdlib[argon2]>=0.3.1,<1.0
 
 # Qualidade / testes
 pytest>=8.3,<9.0

@@ -1,11 +1,19 @@
 import pytest
 from fastapi.testclient import TestClient
-from sqlalchemy import create_engine
+from sqlalchemy import SmallInteger, create_engine
+from sqlalchemy.ext.compiler import compiles
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.backend.database import Base, get_db
 from app.backend.main import app
+
+
+# O Postgres usa SMALLINT + IDENTITY (ver migrations). O SQLite não gera valor
+# automatico para SMALLINT PK, entao compilamos como INTEGER apenas nos testes.
+@compiles(SmallInteger, "sqlite")
+def _smallint_como_integer_no_sqlite(type_, compiler, **kw):
+    return "INTEGER"
 
 # Banco de dados em memória para testes (SQLite in-memory)
 SQLALCHEMY_DATABASE_URL = "sqlite:///:memory:"
