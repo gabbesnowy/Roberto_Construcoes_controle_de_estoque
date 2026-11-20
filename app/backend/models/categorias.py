@@ -1,4 +1,4 @@
-from sqlalchemy import SmallInteger, String, Identity
+from sqlalchemy import Identity, SmallInteger, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.backend.database import Base

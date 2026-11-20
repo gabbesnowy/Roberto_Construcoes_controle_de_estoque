@@ -1,15 +1,20 @@
+from typing import TYPE_CHECKING
+
 from sqlalchemy import (
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    Identity,
     SmallInteger,
     String,
-    DateTime,
-    Identity,
-    ForeignKey,
-    CheckConstraint,
     func,
 )
-from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.backend.database import Base
+
+if TYPE_CHECKING:
+    from app.backend.models.categorias import Categorias
 
 
 class Produtos(Base):
@@ -34,6 +39,8 @@ class Produtos(Base):
     criado_em: Mapped[DateTime | None] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
+
+    categoria: Mapped["Categorias"] = relationship(lazy="selectin")
 
 
 # Alias para importação no singular caso necessário
