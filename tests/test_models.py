@@ -77,3 +77,40 @@ def db():
     finally:
         session.close()
         Base.metadata.drop_all(bind=engine)
+
+
+# ==========================================
+# Testes do Model: Administradores
+# ==========================================
+
+def test_criar_administrador_com_sucesso(db):
+    admin = Administradores(
+        administrador_nome="admin_test",
+        senha_hash="hash_seguro_123",
+    )
+    db.add(admin)
+    db.commit()
+    db.refresh(admin)
+
+    assert admin.administrador_id is not None
+    assert admin.administrador_nome == "admin_test"
+    assert admin.senha_hash == "hash_seguro_123"
+
+
+def test_administrador_nome_unico(db):
+    admin1 = Administradores(
+        administrador_nome="usuario_repetido",
+        senha_hash="hash1",
+    )
+    db.add(admin1)
+    db.commit()
+
+    admin2 = Administradores(
+        administrador_nome="usuario_repetido",
+        senha_hash="hash2",
+    )
+    db.add(admin2)
+
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
