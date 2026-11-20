@@ -114,3 +114,30 @@ def test_administrador_nome_unico(db):
     with pytest.raises(IntegrityError):
         db.commit()
     db.rollback()
+
+
+# ==========================================
+# Testes do Model: Categorias
+# ==========================================
+
+def test_criar_categoria_com_sucesso(db):
+    cat = Categorias(categoria_nome="Material Elétrico")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    assert cat.categoria_id is not None
+    assert cat.categoria_nome == "Material Elétrico"
+
+
+def test_categoria_nome_unico(db):
+    cat1 = Categorias(categoria_nome="Hidráulica")
+    db.add(cat1)
+    db.commit()
+
+    cat2 = Categorias(categoria_nome="Hidráulica")
+    db.add(cat2)
+
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
