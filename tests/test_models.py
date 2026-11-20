@@ -38,3 +38,42 @@ def set_sqlite_pragma(dbapi_connection, connection_record):
 
 
 TestingSessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
+
+
+@pytest.fixture(scope="function")
+def db():
+    # Cria tabelas adaptadas para o SQLite
+    with engine.begin() as conn:
+        conn.exec_driver_sql("""
+            CREATE TABLE administradores (
+                administrador_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                administrador_nome VARCHAR(30) UNIQUE NOT NULL,
+                senha_hash VARCHAR(300) NOT NULL,
+                criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+            );
+        """)
+        conn.exec_driver_sql("""
+            CREATE TABLE categorias (
+                categoria_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                categoria_nome VARCHAR(50) UNIQUE NOT NULL
+            );
+        """)
+        conn.exec_driver_sql("""
+            CREATE TABLE produtos (
+                produto_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                categoria_id INTEGER NOT NULL,
+                produto_nome VARCHAR(50) UNIQUE NOT NULL,
+                produto_descricao VARCHAR(500) NOT NULL,
+                quantidade SMALLINT NOT NULL DEFAULT 0 CHECK (quantidade >= 0),
+                criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                FOREIGN KEY (categoria_id) REFERENCES categorias(categoria_id)
+                    ON DELETE RESTRICT ON UPDATE CASCADE
+            );
+        """)
+
+    session = TestingSessionLocal()
+    try:
+        yield session
+    finally:
+        session.close()
+        Base.metadata.drop_all(bind=engine)
