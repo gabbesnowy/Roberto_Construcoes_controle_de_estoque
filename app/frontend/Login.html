@@ -1,32 +1,42 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+    
+<head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Iniciar sessão</title>
         <link rel="stylesheet" href="login.css">
         <link rel="icon" type="image/jpg" href="usagi.jpg">
-    </head>
-    <header>
+    
+</head>
+    
+ <header>
         Sign in
-    </header>
+ </header>
     
     <body>
-       <div class="login-container"    >
-       <h1>Iniciar sessão</h1>
+    
+        <div class="salutations">
+    
+            <h1>Seja bem-vindo!</h1>
 
        </div>
     
     </body>
-    
+
     <form action="/login" method="POST">
+        
+        <div class="registro">
+        <button type="button" class="iniciar">Iniciar sessão</button> 
+        <button type="button" class="cadastrar">Cadastrar</button>
+        </div>
+
         <label for="username">Nome de usuário:</label>
         <input type="text" id="username" name="username" required>
-
         <label for="password">Senha:</label>
         <input type="password" id="password" name="password" required>
-
-        <button type="submit">Entrar</button>
+        <p>Esqueceu sua senha? <a href="#">Clique aqui</a></p>
+        <button type="submit" class="submit">Entrar</button>
     </form>
 
     <footer>
