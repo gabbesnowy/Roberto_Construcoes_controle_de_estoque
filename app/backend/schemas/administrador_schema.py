@@ -14,10 +14,9 @@ class AdministradorCreate(AdministradorBase):
         ..., min_length=6, max_length=72, description="Senha em texto puro para hash"
     )
 
-
 class AdministradorUpdate(BaseModel):
-    administrador_nome: str | None = Field(None, min_length=1, max_length=30)
-    senha: str | None = Field(None, min_length=6, max_length=72)
+    administrador_nome: str | None = Field(default=None, min_length=1, max_length=30)
+    senha: str | None = Field(default=None, min_length=6, max_length=72)
 
 
 class AdministradorLogin(AdministradorBase):

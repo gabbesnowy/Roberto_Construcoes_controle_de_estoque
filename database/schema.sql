@@ -34,7 +34,7 @@ CREATE TABLE categorias (
 
 -- MIGRATION 003: domain quantidade_nao_negativa
 -- Regra obedecida por todas as tabelas: quantidade >= 0
-CREATE DOMAIN quantidade_nao_negativa AS SMALLINT
+CREATE DOMAIN quantidade_nao_negativa AS BIGINT
     CONSTRAINT quantidade_nao_negativa_check CHECK (VALUE >= 0);
 
 -- MIGRATION 004: tabela produtos (tabela mestre)

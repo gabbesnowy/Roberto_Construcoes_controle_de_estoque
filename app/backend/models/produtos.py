@@ -6,6 +6,7 @@ from sqlalchemy import (
     ForeignKey,
     Identity,
     SmallInteger,
+    BigInteger,
     String,
     func,
 )
