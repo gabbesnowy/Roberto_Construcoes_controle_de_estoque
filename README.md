@@ -42,11 +42,11 @@ Documentação atual ainda não suporta venv's
 
 <h2>Sites e videos para aprender o termux</h2>
 
-- **Termux Wiki (Getting Started)**: A documentação oficial. Explica o que é o Termux, como ele funciona no Android (sem root) e quais são os primeiros passos.[](https://wiki.termux.dev/wiki/Getting_started)
+- **Termux Wiki (Getting Started)**: A documentação oficial. Explica o que é o Termux, como ele funciona no Android (sem root) e quais são os primeiros passos.
     **Link**: `https://wiki.termux.dev/wiki/Getting_started`
-- **Termux Wiki (FAQ)**: Perguntas frequentes que cobrem desde requisitos de sistema até limitações em versões mais novas do Android.[](https://wiki.termux.dev/wiki/FAQ)
+- **Termux Wiki (FAQ)**: Perguntas frequentes que cobrem desde requisitos de sistema até limitações em versões mais novas do Android.
     **Link**: `https://wiki.termux.dev/wiki/FAQ`    
-- **Termux App Docs (GitHub)**: Documentação técnica e oficial mantida no repositório do projeto.[](https://github.com/rizwanazeezmohammed-coder/termux-app/blob/401bbe54b8f4e68302b1ff70678015a24628fb1d/docs/en/index.md)
+- **Termux App Docs (GitHub)**: Documentação técnica e oficial mantida no repositório do projeto.
     **Link**: `https://github.com/termux/termux-app/tree/master/docs`
 - **Full Termux Tutorial | Learn Termux In One Video** (≈ 36 min, em inglês): Um dos tutoriais mais completos para começar, cobrindo desde a instalação via F-Droid até comandos básicos, gerenciamento de arquivos e o uso da Termux API.
  **Link para busca no YouTube**: `https://www.youtube.com/results?search_query=Full+Termux+Tutorial+Learn+Termux+In+One+Video`
@@ -55,15 +55,14 @@ Documentação atual ainda não suporta venv's
 
 - **PostgreSQL no Termux**: Um vídeo que demonstra a instalação e execução do servidor de banco de dados PostgreSQL em um celular Android usando o Termux.
     **Link**: `https://youtu.be/7edutr-ALdc`
-- **Deploy de FastAPI no Vercel**: Um tutorial rápido (menos de 6 minutos) mostrando como fazer o deploy de uma aplicação FastAPI na Vercel.[](https://podwise.ai/episodes/6703441)
+- **Deploy de FastAPI no Vercel**: Um tutorial rápido (menos de 6 minutos) mostrando como fazer o deploy de uma aplicação FastAPI na Vercel.
     **Link**: `https://youtu.be/0zb2kohYZIM`
-- **Deploy de Backend no Vercel**: Um vídeo focado em fazer o deploy de um backend (APIs e funções) na Vercel, que é útil para entender o fluxo geral da plataforma.[](https://community.vercel.com/t/deploying-is-more-difficult-than-expected-next-js-supabase-python/524.md)
+- **Deploy de Backend no Vercel**: Um vídeo focado em fazer o deploy de um backend (APIs e funções) na Vercel, que é útil para entender o fluxo geral da plataforma.
     **Link**: `https://youtu.be/yLMODEUPJdU`
 ------------------------------------------------------------------------
-- **Termux & PostgreSQL**: O ponto de partida ideal é o **Wiki oficial do Termux**, que contém os comandos exatos para inicializar o banco de dados e criar usuários. A página está disponível em:`https://wiki.termux.dev/wiki/Postgresql`.[](https://wiki.termux.dev/wiki/Postgresql)
-- **Supabase & Vercel (Conexão Serverless)**: A documentação do Supabase sobre **"Serverless drivers"** é essencial. Ela explica detalhadamente como usar o **Transaction Pooler (porta 6543)** e até menciona o sufixo `?workaround=supabase-pooler.vercel` que pode ser necessário para a conexão funcionar corretamente no Vercel. Link: `https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers`.[](https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers)
-- **Vercel & Python**: A documentação oficial da Vercel sobre o **"Python Runtime"** explica como a plataforma detecta frameworks como Flask e FastAPI e como estruturar seu projeto para o deploy. Link: `https://vercel-docs.vercel.sh/docs/functions/runtimes/python`.[](https://vercel-docs.vercel.sh/docs/functions/runtimes/python)
-- **Nginx no Termux**: Um guia prático de instalação e configuração do Nginx no Termux pode ser encontrado em `https://termux.achik.us/nginx-installation-setup-guide/`
+- **Termux & PostgreSQL**: O ponto de partida ideal é o **Wiki oficial do Termux**, que contém os comandos exatos para inicializar o banco de dados e criar usuários. A página está disponível em:`https://wiki.termux.dev/wiki/Postgresql`.
+- **Supabase & Vercel (Conexão Serverless)**: A documentação do Supabase sobre **"Serverless drivers"** é essencial. Ela explica detalhadamente como usar o **Transaction Pooler (porta 6543)** e até menciona o sufixo `?workaround=supabase-pooler.vercel` que pode ser necessário para a conexão funcionar corretamente no Vercel. Link: `https://supabase.com/docs/guides/database/connecting-to-postgres/serverless-drivers`.
+- **Vercel & Python**: A documentação oficial da Vercel sobre o **"Python Runtime"** explica como a plataforma detecta frameworks como Flask e FastAPI e como estruturar seu projeto para o deploy. Link: `https://vercel-docs.vercel.sh/docs/functions/runtimes/python`.
 ------------------------------------------------------------------------
 
 <h1>Documentação de como fazer o servidor hibrido</h1>
