@@ -31,6 +31,8 @@ width: 100%;
     padding: 5px;
     background-color: #77c287;
     cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
     font-size: 10px;
 }
 
@@ -67,7 +69,7 @@ input{
 }
 
 .submit{
-    width: 100%;
+    width: 400px;
     padding: 10px;
     background-color: #0004ff;
     color: #fff;
@@ -75,6 +77,9 @@ input{
     border-radius: 5px;
     cursor: pointer;
     font-size: 20px;
+    position: absolute;
+    bottom: 50px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
 }
 
 footer{
