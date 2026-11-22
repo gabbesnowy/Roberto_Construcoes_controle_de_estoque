@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>
+            {% if titulo %}
+            Template Testes - {{ titulo }}
+            {% else %}
+            Template Testes
+            {% endif %}
+        </title>
+    </head>
+    <body>
+        {% block  conteudo %}
+        {% endblock conteudo %}
+    </body>
