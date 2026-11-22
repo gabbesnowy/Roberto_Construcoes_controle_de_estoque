@@ -105,7 +105,20 @@ Pyhton
 
 ## Ambiente Virtual
 
-todo: add blibliotecas a eambientação venv
+todo: add contexto sobre cada dep
+
+- usar `source .venv/bin/activate`
+- rodar `pip install -r requirements.txt` dentro do ambiente virtual
+- profit
+
+## Testar backend + endpoints
+
+dentro do dir backend/
+```text
+fastpai dev main.py
+```
+
+documentação sobre fastpai dentro de `docs/`
 
 # Banco de dados
 
