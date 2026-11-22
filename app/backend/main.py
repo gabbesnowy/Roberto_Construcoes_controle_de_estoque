@@ -22,13 +22,17 @@ from app.backend.schemas.administrador_schema import AdministradorCreate, Admini
 from app.backend.schemas.categorias_schema import CategoriaCreate, CategoriaResponse, CategoriaUpdate
 from app.backend.schemas.produto_schema import ProdutoCreate, ProdutoResponse, ProdutoUpdate
 
+# Importação das dependências
+from pathlib import Path # usando para redirecionar o  caminho para testes de API
+
 app = FastAPI(
     title="RCCdE_API",  # Roberto Construções Controle de Estoque
     description="API de controle de estoque",
     version="0.0.1",  # Ultra Alpha
 )
 
-templates = Jinja2Templates(directory="templates")
+BASE_DIR = Path(__file__).resolve().parent
+templates = Jinja2Templates(directory=BASE_DIR / "templates")
 
 app.add_middleware(
     # Temporário enquanto o frontend não é definido
@@ -44,7 +48,13 @@ app.include_router(administradores.router)
 app.include_router(categorias.router)
 app.include_router(produtos.router)
 
+# Rota de mesagem de status da API
 @app.get("/", include_in_schema=False)
+def root():
+    return {"message": "API de Controle de Estoque está ativa."}
+
+# Rota para o dashboard
+@app.get("/dashboard", include_in_schema=False)
 def dashboard(request: Request):
     return templates.TemplateResponse(request, "dashboard.html", {"titulo": "Dashboard"})
 
