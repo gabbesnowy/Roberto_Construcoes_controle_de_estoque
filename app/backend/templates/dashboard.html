@@ -1,24 +1,456 @@
 {% extends "layout.html" %}
 {% block conteudo %}
-<h1>Alertas de estoque</h1>
-<p>{{ total_alertas }} produto(s) abaixo do mínimo.</p>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem; color: #222; }
+  h1, h2 { margin-bottom: .5rem; }
+  section { margin: 2rem 0; padding-top: 1rem; border-top: 1px solid #ddd; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+  th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+  form { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; }
+  label { display: flex; flex-direction: column; font-size: .85rem; }
+  input, select { padding: .35rem; }
+  button { cursor: pointer; padding: .35rem .7rem; }
+  #mensagens { min-height: 1.2rem; margin: .5rem 0; }
+  #mensagens.ok { color: #176b2d; }
+  #mensagens.erro { color: #b3261e; }
+  #editor-rapido { margin-top: 1rem; padding: .8rem; background: #f5f5f5; }
+  [hidden] { display: none !important; }
+</style>
 
-<ul>
-{% for produto in produtos %}
-  <li>
-    <strong>{{ produto.produto_nome }}</strong>
-    — {{ produto.quantidade }} un. / mínimo {{ produto.quantidade_minima }}
-    ({{ produto.categoria.categoria_nome }})
-    <form method="post"
-          action="/produtos/{{ produto.produto_id }}/quantidade-minima-form">
-      <input type="number" name="quantidade_minima"
-             min="0" max="2147483647"
-             value="{{ produto.quantidade_minima }}" required>
-      <button type="submit">Salvar mínimo</button>
-    </form>
-  </li>
-{% else %}
-  <li>Nenhum alerta no momento.</li>
-{% endfor %}
-</ul>
+<h1>Dashboard de estoque</h1>
+<div id="mensagens" role="status"></div>
+
+<!-- Alertas: continua vindo renderizado do servidor (GET /) -->
+<section id="alertas">
+  <h2>Alertas de estoque</h2>
+  <p>{{ total_alertas }} produto(s) abaixo do mínimo.</p>
+  <ul>
+  {% for produto in produtos %}
+    <li>
+      <strong>{{ produto.produto_nome }}</strong>
+      — {{ produto.quantidade }} un. / mínimo {{ produto.quantidade_minima }}
+      ({{ produto.categoria.categoria_nome if produto.categoria else '—' }})
+      <form method="post"
+            action="/produtos/{{ produto.produto_id }}/quantidade-minima-form">
+        <input type="number" name="quantidade_minima"
+               min="0" max="2147483647"
+               value="{{ produto.quantidade_minima }}" required>
+        <button type="submit">Salvar mínimo</button>
+      </form>
+    </li>
+  {% else %}
+    <li>Nenhum alerta no momento.</li>
+  {% endfor %}
+  </ul>
+</section>
+
+<!-- Categorias -->
+<section id="categorias">
+  <h2>Categorias</h2>
+
+  <form id="form-categoria">
+    <input type="hidden" id="cat-id">
+    <label>
+      Nome da categoria
+      <input id="cat-nome" maxlength="50" required>
+    </label>
+    <button type="submit" id="cat-submit">Adicionar categoria</button>
+    <button type="button" id="cat-cancelar" hidden>Cancelar edição</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Ações</th></tr>
+    </thead>
+    <tbody id="corpo-categorias"></tbody>
+  </table>
+</section>
+
+<!-- Produtos -->
+<section id="produtos">
+  <h2>Produtos</h2>
+
+  <form id="form-produto">
+    <input type="hidden" id="prod-id">
+    <label>
+      Categoria
+      <select id="prod-categoria" required></select>
+    </label>
+    <label>
+      Nome
+      <input id="prod-nome" maxlength="50" required>
+    </label>
+    <label>
+      Descrição
+      <input id="prod-descricao" maxlength="500" required>
+    </label>
+    <label>
+      Quantidade
+      <input id="prod-quantidade" type="number"
+             min="0" max="2147483647" value="0" required>
+    </label>
+    <label>
+      Mínimo
+      <input id="prod-minimo" type="number"
+             min="0" max="2147483647" value="5" required>
+    </label>
+    <button type="submit" id="prod-submit">Adicionar produto</button>
+    <button type="button" id="prod-cancelar" hidden>Cancelar edição</button>
+  </form>
+
+  <div id="editor-rapido" hidden>
+    <strong id="rapido-titulo"></strong>
+    <input type="hidden" id="rapido-id">
+    <label>
+      Novo valor
+      <input id="rapido-valor" type="number"
+             min="0" max="2147483647" required>
+    </label>
+    <button type="button" id="rapido-salvar">Salvar</button>
+    <button type="button" id="rapido-cancelar">Cancelar</button>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>Nome</th><th>Descrição</th>
+        <th>Categoria</th><th>Qtd.</th><th>Mín.</th><th>Ações</th>
+      </tr>
+    </thead>
+    <tbody id="corpo-produtos"></tbody>
+  </table>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  const MAX = 2147483647;
+
+  const mensagens = document.getElementById('mensagens');
+  const formCategoria = document.getElementById('form-categoria');
+  const catId = document.getElementById('cat-id');
+  const catNome = document.getElementById('cat-nome');
+  const catSubmit = document.getElementById('cat-submit');
+  const catCancelar = document.getElementById('cat-cancelar');
+
+  const formProduto = document.getElementById('form-produto');
+  const prodId = document.getElementById('prod-id');
+  const prodCategoria = document.getElementById('prod-categoria');
+  const prodNome = document.getElementById('prod-nome');
+  const prodDescricao = document.getElementById('prod-descricao');
+  const prodQuantidade = document.getElementById('prod-quantidade');
+  const prodMinimo = document.getElementById('prod-minimo');
+  const prodSubmit = document.getElementById('prod-submit');
+  const prodCancelar = document.getElementById('prod-cancelar');
+
+  const rapido = document.getElementById('editor-rapido');
+  const rapidoTitulo = document.getElementById('rapido-titulo');
+  const rapidoId = document.getElementById('rapido-id');
+  const rapidoValor = document.getElementById('rapido-valor');
+  const rapidoSalvar = document.getElementById('rapido-salvar');
+  const rapidoCancelar = document.getElementById('rapido-cancelar');
+
+  let categorias = [];
+  let produtos = [];
+  let rapidoModo = null;
+
+  function aviso(texto, erro) {
+    mensagens.textContent = texto || '';
+    mensagens.className = erro ? 'erro' : 'ok';
+  }
+
+  async function api(method, url, body) {
+    const opcoes = {
+      method: method,
+      headers: { 'Accept': 'application/json' }
+    };
+    if (body !== undefined) {
+      opcoes.headers['Content-Type'] = 'application/json';
+      opcoes.body = JSON.stringify(body);
+    }
+
+    const resposta = await fetch(url, opcoes);
+    if (!resposta.ok) {
+      let detalhe = 'Erro ' + resposta.status;
+      try {
+        const dados = await resposta.json();
+        if (dados && dados.detail) {
+          detalhe = typeof dados.detail === 'string'
+            ? dados.detail
+            : JSON.stringify(dados.detail);
+        }
+      } catch (ignorado) {}
+      throw new Error(detalhe);
+    }
+    if (resposta.status === 204) return null;
+    return resposta.json();
+  }
+
+  function celula(valor) {
+    const td = document.createElement('td');
+    td.textContent = valor == null ? '' : String(valor);
+    return td;
+  }
+
+  function botao(rotulo, acao, id) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = rotulo;
+    b.dataset.action = acao;
+    b.dataset.id = String(id);
+    return b;
+  }
+
+  function categoriaPorId(id) {
+    return categorias.find(function (c) { return c.categoria_id === id; });
+  }
+
+  function renderizarCategorias() {
+    const corpo = document.getElementById('corpo-categorias');
+    corpo.replaceChildren();
+
+    categorias.forEach(function (c) {
+      const tr = document.createElement('tr');
+      tr.append(
+        celula(c.categoria_id),
+        celula(c.categoria_nome)
+      );
+
+      const acoes = document.createElement('td');
+      acoes.append(
+        botao('Renomear', 'editar-categoria', c.categoria_id),
+        botao('Excluir', 'excluir-categoria', c.categoria_id)
+      );
+      tr.append(acoes);
+      corpo.append(tr);
+    });
+
+    prodCategoria.replaceChildren();
+    categorias.forEach(function (c) {
+      const opcao = document.createElement('option');
+      opcao.value = String(c.categoria_id);
+      opcao.textContent = c.categoria_nome;
+      prodCategoria.append(opcao);
+    });
+  }
+
+  function renderizarProdutos() {
+    const corpo = document.getElementById('corpo-produtos');
+    corpo.replaceChildren();
+
+    produtos.forEach(function (p) {
+      const cat = categoriaPorId(p.categoria_id);
+      const tr = document.createElement('tr');
+      tr.append(
+        celula(p.produto_id),
+        celula(p.produto_nome),
+        celula(p.produto_descricao),
+        celula(cat ? cat.categoria_nome : '—'),
+        celula(p.quantidade),
+        celula(p.quantidade_minima)
+      );
+
+      const acoes = document.createElement('td');
+      acoes.append(
+        botao('Editar', 'editar-produto', p.produto_id),
+        botao('Qtd.', 'quantidade-produto', p.produto_id),
+        botao('Mínimo', 'minimo-produto', p.produto_id),
+        botao('Excluir', 'excluir-produto', p.produto_id)
+      );
+      tr.append(acoes);
+      corpo.append(tr);
+    });
+  }
+
+  async function carregar() {
+    try {
+      const resultados = await Promise.all([
+        api('GET', '/categorias'),
+        api('GET', '/produtos')
+      ]);
+      categorias = resultados[0];
+      produtos = resultados[1];
+      renderizarCategorias();
+      renderizarProdutos();
+      aviso('');
+    } catch (erro) {
+      aviso(erro.message, true);
+    }
+  }
+
+  function reiniciarFormCategoria() {
+    catId.value = '';
+    catNome.value = '';
+    catSubmit.textContent = 'Adicionar categoria';
+    catCancelar.hidden = true;
+  }
+
+  function reiniciarFormProduto() {
+    prodId.value = '';
+    formProduto.reset();
+    prodMinimo.value = '5';
+    prodSubmit.textContent = 'Adicionar produto';
+    prodCancelar.hidden = true;
+  }
+
+  function abrirRapido(modo, produto) {
+    rapidoModo = modo;
+    rapidoId.value = String(produto.produto_id);
+    rapidoTitulo.textContent = modo === 'quantidade'
+      ? 'Nova quantidade de ' + produto.produto_nome
+      : 'Novo mínimo de ' + produto.produto_nome;
+    rapidoValor.value = String(
+      modo === 'quantidade' ? produto.quantidade : produto.quantidade_minima
+    );
+    rapido.hidden = false;
+    rapidoValor.focus();
+  }
+
+  formCategoria.addEventListener('submit', async function (evento) {
+    evento.preventDefault();
+    const nome = catNome.value.trim();
+    if (!nome) return;
+
+    const id = catId.value;
+    try {
+      if (id) {
+        await api('PUT', '/categorias/' + id, { categoria_nome: nome });
+      } else {
+        await api('POST', '/categorias', { categoria_nome: nome });
+      }
+      window.location.reload();
+    } catch (erro) {
+      aviso(erro.message, true);
+    }
+  });
+
+  catCancelar.addEventListener('click', reiniciarFormCategoria);
+
+  formProduto.addEventListener('submit', async function (evento) {
+    evento.preventDefault();
+
+    const dados = {
+      categoria_id: Number(prodCategoria.value),
+      produto_nome: prodNome.value.trim(),
+      produto_descricao: prodDescricao.value.trim(),
+      quantidade: Number(prodQuantidade.value),
+      quantidade_minima: Number(prodMinimo.value)
+    };
+
+    const id = prodId.value;
+    try {
+      if (id) {
+        await api('PUT', '/produtos/' + id, dados);
+      } else {
+        await api('POST', '/produtos', dados);
+      }
+      window.location.reload();
+    } catch (erro) {
+      aviso(erro.message, true);
+    }
+  });
+
+  prodCancelar.addEventListener('click', reiniciarFormProduto);
+
+  rapidoCancelar.addEventListener('click', function () {
+    rapido.hidden = true;
+    rapidoModo = null;
+  });
+
+  rapidoSalvar.addEventListener('click', async function () {
+    const id = rapidoId.value;
+    const valor = Number(rapidoValor.value);
+
+    if (!id || !Number.isInteger(valor) || valor < 0 || valor > MAX) {
+      aviso('Informe um valor inteiro entre 0 e ' + MAX + '.', true);
+      return;
+    }
+
+    try {
+      if (rapidoModo === 'quantidade') {
+        await api('PATCH',
+          '/produtos/' + id + '/quantidade?quantidade=' + valor);
+      } else {
+        await api('PATCH',
+          '/produtos/' + id + '/quantidade-minima',
+          { quantidade_minima: valor });
+      }
+      window.location.reload();
+    } catch (erro) {
+      aviso(erro.message, true);
+    }
+  });
+
+  document.addEventListener('click', async function (evento) {
+    const alvo = evento.target.closest('button[data-action]');
+    if (!alvo) return;
+
+    const acao = alvo.dataset.action;
+    const id = Number(alvo.dataset.id);
+
+    if (acao === 'editar-categoria') {
+      const cat = categorias.find(function (c) { return c.categoria_id === id; });
+      if (!cat) return;
+      catId.value = String(cat.categoria_id);
+      catNome.value = cat.categoria_nome;
+      catSubmit.textContent = 'Salvar categoria';
+      catCancelar.hidden = false;
+      catNome.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      catNome.focus();
+      return;
+    }
+
+    if (acao === 'excluir-categoria') {
+      if (!window.confirm('Excluir esta categoria?')) return;
+      try {
+        await api('DELETE', '/categorias/' + id);
+        window.location.reload();
+      } catch (erro) {
+        aviso(erro.message, true);
+      }
+      return;
+    }
+
+    const produto = produtos.find(function (p) { return p.produto_id === id; });
+    if (!produto) return;
+
+    if (acao === 'editar-produto') {
+      prodId.value = String(produto.produto_id);
+      prodCategoria.value = String(produto.categoria_id);
+      prodNome.value = produto.produto_nome;
+      prodDescricao.value = produto.produto_descricao;
+      prodQuantidade.value = String(produto.quantidade);
+      prodMinimo.value = String(produto.quantidade_minima);
+      prodSubmit.textContent = 'Salvar produto';
+      prodCancelar.hidden = false;
+      prodNome.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      prodNome.focus();
+      return;
+    }
+
+    if (acao === 'quantidade-produto') {
+      abrirRapido('quantidade', produto);
+      return;
+    }
+
+    if (acao === 'minimo-produto') {
+      abrirRapido('minimo', produto);
+      return;
+    }
+
+    if (acao === 'excluir-produto') {
+      if (!window.confirm('Excluir este produto?')) return;
+      try {
+        await api('DELETE', '/produtos/' + id);
+        window.location.reload();
+      } catch (erro) {
+        aviso(erro.message, true);
+      }
+    }
+  });
+
+  carregar();
+})();
+</script>
 {% endblock conteudo %}
