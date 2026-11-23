@@ -15,20 +15,12 @@ password_hash = PasswordHash.recommended()
 
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
-
-# ---------- senha ----------
-
-
 def hash_senha(senha: str) -> str:
     return password_hash.hash(senha)
 
 
 def verificar_senha(senha_plaintext: str, senha_hash: str) -> bool:
     return password_hash.verify(senha_plaintext, senha_hash)
-
-
-# ---------- JWT ----------
-
 
 def criar_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
     payload = data.copy()
@@ -47,7 +39,6 @@ def criar_access_token(data: dict, expires_delta: timedelta | None = None) -> st
 
 
 def verificar_access_token(token: str) -> str | None:
-    """Valida o JWT e devolve o 'sub' (id do administrador) ou None se inválido."""
     try:
         payload = jwt.decode(
             token,
@@ -59,19 +50,10 @@ def verificar_access_token(token: str) -> str | None:
         return None
     return payload.get("sub")
 
-
-# ---------- dependência de autenticação ----------
-
-
-def get_current_admin(
-    token: Annotated[str, Depends(oauth2_scheme)],
-    db: Annotated[Session, Depends(get_db)],
-) -> Administradores:
+# Rapei parte do codigo da documentação oficial
+def get_current_admin(token: Annotated[str, Depends(oauth2_scheme)],db: Annotated[Session, Depends(get_db)],) -> Administradores:
     credenciais_invalidas = HTTPException(
-        status_code=status.HTTP_401_UNAUTHORIZED,
-        detail="Credenciais de autenticação inválidas.",
-        headers={"WWW-Authenticate": "Bearer"},
-    )
+        status_code=status.HTTP_401_UNAUTHORIZED, detail="JWT inválido", headers={"WWW-Authenticate": "Bearer"})
 
     administrador_id = verificar_access_token(token)
     if administrador_id is None or not str(administrador_id).isdigit():
