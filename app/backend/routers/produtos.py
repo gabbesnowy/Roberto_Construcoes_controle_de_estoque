@@ -1,13 +1,16 @@
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, Form, HTTPException, Query, status
+from fastapi.responses import RedirectResponse
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.backend import services
 from app.backend.database import get_db
 from app.backend.models import Categorias, Produtos
 from app.backend.schemas.produto_schema import (
     ProdutoCreate,
+    ProdutoLimiteUpdate,
     ProdutoResponse,
     ProdutoUpdate,
 )
@@ -46,6 +49,7 @@ def criar_produto(produto: ProdutoCreate, db: DbSession):
         produto_nome=produto.produto_nome,
         produto_descricao=produto.produto_descricao,
         quantidade=produto.quantidade,
+        quantidade_minima=produto.quantidade_minima,
     )
     db.add(novo_produto)
     try:
@@ -140,6 +144,9 @@ def atualizar_produto(
     if dados.quantidade is not None:
         prod.quantidade = dados.quantidade
 
+    if dados.quantidade_minima is not None:
+        prod.quantidade_minima = dados.quantidade_minima
+
     try:
         db.commit()
     except IntegrityError:
@@ -156,8 +163,7 @@ def atualizar_produto(
 def atualizar_quantidade_produto(
     db: DbSession,
     produto_id: int,
-    quantidade: int = Query(..., ge=0, description="Nova quantidade do produto"),
-):
+    quantidade: int = Query(..., ge=0, description="Nova quantidade do produto")):
     prod = db.query(Produtos).filter(Produtos.produto_id == produto_id).first()
     if prod is None:
         raise HTTPException(
@@ -189,3 +195,32 @@ def deletar_produto(produto_id: int, db: DbSession):
 
     db.delete(prod)
     db.commit()
+
+def _definir_quantidade_minima(db: Session, produto_id: int, valor: int) -> Produtos:
+    # Helper compartilhado pela api e pelo formulario do dashboard
+    try:
+        produto = services.atualizar_quantidade_minima(db, produto_id, valor)
+    except ValueError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc)) from exc
+    except IntegrityError:
+        db.rollback()
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Quantidade mínima inválida.") from None
+
+    if produto is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND, detail="Produto não encontrado.")
+    return produto
+
+
+# Edição via api json, front usar isso >:(
+@router.patch("/{produto_id}/quantidade-minima", response_model=ProdutoResponse)
+def atualizar_quantidade_minima(produto_id: int, dados: ProdutoLimiteUpdate, db: DbSession):
+    return _definir_quantidade_minima(db, produto_id, dados.quantidade_minima)
+
+
+# Edição via formulario html do dashboard
+@router.post("/{produto_id}/quantidade-minima-form", include_in_schema=False)
+def atualizar_quantidade_minima_form(produto_id: int, db: DbSession, quantidade_minima: int = Form(..., ge=0, le=2147483647)):
+    _definir_quantidade_minima(db, produto_id, quantidade_minima)
+    # 303 forca GET no redirecionamento e evita reenvio do form no F5
+    return RedirectResponse(url="/", status_code=status.HTTP_303_SEE_OTHER)

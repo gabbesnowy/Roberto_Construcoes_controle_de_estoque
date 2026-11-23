@@ -1,6 +1,24 @@
 {% extends "layout.html" %}
 {% block conteudo %}
+<h1>Alertas de estoque</h1>
+<p>{{ total_alertas }} produto(s) abaixo do mínimo.</p>
 
-<!-- add for loop aqui dos produtos-->
-
-{% enblock conteudo %}
+<ul>
+{% for produto in produtos %}
+  <li>
+    <strong>{{ produto.produto_nome }}</strong>
+    — {{ produto.quantidade }} un. / mínimo {{ produto.quantidade_minima }}
+    ({{ produto.categoria.categoria_nome }})
+    <form method="post"
+          action="/produtos/{{ produto.produto_id }}/quantidade-minima-form">
+      <input type="number" name="quantidade_minima"
+             min="0" max="2147483647"
+             value="{{ produto.quantidade_minima }}" required>
+      <button type="submit">Salvar mínimo</button>
+    </form>
+  </li>
+{% else %}
+  <li>Nenhum alerta no momento.</li>
+{% endfor %}
+</ul>
+{% endblock conteudo %}

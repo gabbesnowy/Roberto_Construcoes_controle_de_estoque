@@ -1,37 +1,30 @@
-# Importação das bliblioetecas fastAPI
-from fastapi import FastAPI, Depends, HTTPException, Request, status
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
-from fastapi.templating import Jinja2Templates # Templates de Jinja
+from pathlib import Path
+from typing import Annotated
 
-# SQLAlchemy
-from sqlalchemy import select
+from fastapi import Depends, FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 
-#  Importação dos models
-from app.backend.models.administradores import Administradores
-from app.backend.models.categorias import Categorias
-from app.backend.models.produtos import Produtos
+from app.backend import services as servico
+from app.backend.database import get_db
+from app.backend.routers import administradores, categorias, dashboard, produtos
 
-# Importação dos routers
-from app.backend.routers import administradores, categorias, produtos
-
-# Importação dos schemas
-from app.backend.schemas.administrador_schema import AdministradorCreate, AdministradorUpdate, AdministradorResponse, AdministradorLogin
-from app.backend.schemas.categorias_schema import CategoriaCreate, CategoriaResponse, CategoriaUpdate
-from app.backend.schemas.produto_schema import ProdutoCreate, ProdutoResponse, ProdutoUpdate
+DbSession = Annotated[Session, Depends(get_db)]
 
 app = FastAPI(
-    title="RCCdE_API",  # Roberto Construções Controle de Estoque
+    title="RCCdE_API",
     description="API de controle de estoque",
-    version="0.0.1",  # Ultra Alpha
+    version="0.0.1",
 )
 
-templates = Jinja2Templates(directory="templates")
+# Caminho absoluto para o template nao depender do diretorio de execucao
+templates = Jinja2Templates(
+    directory=str(Path(__file__).resolve().parent / "templates")
+)
 
 app.add_middleware(
-    # Temporário enquanto o frontend não é definido
+    # Temporario enquanto o frontend nao e definido
     CORSMiddleware,
     allow_origins=["*"],
     allow_credentials=True,
@@ -39,18 +32,30 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Autenticacao/bootstrap
 app.include_router(administradores.auth_router)
+# CRUD
 app.include_router(administradores.router)
 app.include_router(categorias.router)
 app.include_router(produtos.router)
+# Dashboard json
+app.include_router(dashboard.router)
+
 
 @app.get("/", include_in_schema=False)
-def dashboard(request: Request):
-    return templates.TemplateResponse(request, "dashboard.html", {"titulo": "Dashboard"})
+def dashboard_html(request: Request, db: DbSession):
+    # A mesma funcao de servico alimenta a pagina e o endpoint json
+    return templates.TemplateResponse(
+        request,
+        "dashboard.html",
+        {
+            "titulo": "Dashboard",
+            "produtos": servico.obter_alertas(db),
+            "total_alertas": servico.contar_alertas(db),
+        },
+    )
 
-# check de api
+
 @app.get("/health")
 def health_check():
     return {"message": "OK"}
-
-
