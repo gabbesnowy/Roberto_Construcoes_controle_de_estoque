@@ -1,4 +1,4 @@
-from sqlalchemy import Identity, SmallInteger, String
+from sqlalchemy import Identity, Integer, String
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.backend.database import Base
@@ -8,7 +8,7 @@ class Categorias(Base):
     __tablename__ = "categorias"
 
     categoria_id: Mapped[int] = mapped_column(
-        SmallInteger, Identity(always=True), primary_key=True
+        Integer, Identity(always=True), primary_key=True
     )
     categoria_nome: Mapped[str] = mapped_column(String(50), unique=True, nullable=False)
 
