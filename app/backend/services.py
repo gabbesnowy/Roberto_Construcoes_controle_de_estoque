@@ -42,3 +42,10 @@ def atualizar_quantidade_minima(db: Session, produto_id: int, valor: int) -> Pro
     db.commit()
     db.refresh(produto)
     return produto
+
+def obter_produtos(db: Session, produto_id: int, valor: int) -> list[Prdoutos]:
+    return list(db.scalars(
+        select_from(Produtos)
+        .order_by(Produtos.quantidade.asc(), Produtos.produto_nome.asc())
+        )
+    )

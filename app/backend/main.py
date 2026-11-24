@@ -15,7 +15,7 @@ DbSession = Annotated[Session, Depends(get_db)]
 app = FastAPI(
     title="RCCdE_API",
     description="API de controle de estoque",
-    version="0.0.1",
+    version="0.2.3", # betinha 
 )
 
 # Caminho absoluto para o template nao depender do diretorio de execucao
@@ -27,7 +27,7 @@ app.add_middleware(
     # Temporario enquanto o frontend nao e definido
     CORSMiddleware,
     allow_origins=["*"],
-    allow_credentials=True,
+    allow_credentials=True, # trocar para false
     allow_methods=["*"],
     allow_headers=["*"],
 )
