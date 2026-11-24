@@ -6,7 +6,7 @@
 }
 
 body {
-    background-color: rgb(144, 238, 144);
+    background-color: rgb(100, 159, 194);
 }
 
 .cabecalho {
@@ -14,8 +14,9 @@ body {
     justify-content: space-between;
     align-items: center; 
     padding: 20px 20px 20px 20px; 
-    background-color: rgb(144, 238, 144); 
-}
+    background-color: rgb(100, 159, 194);
+}; 
+
 
 .botoes {
     display: flex;
@@ -28,9 +29,9 @@ body {
     gap: 8px;             
     
     padding: 8px 16px; 
-    background-color: rgb(7, 82, 23);
+    background-color: rgb(74, 128, 160);
     color: white;
-    border: 2px solid #123b1e; 
+    border: 2px solid rgb(45, 93, 121); 
     border-radius: 5px; 
     font-weight: bold;
     cursor: pointer;
