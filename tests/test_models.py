@@ -65,6 +65,7 @@ def db():
                 produto_nome VARCHAR(50) UNIQUE NOT NULL,
                 produto_descricao VARCHAR(500) NOT NULL,
                 quantidade SMALLINT NOT NULL DEFAULT 0 CHECK (quantidade >= 0),
+                quantidade_minima INTEGER NOT NULL DEFAULT 5 CHECK (quantidade_minima >= 0),
                 criado_em TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (categoria_id) REFERENCES categorias(categoria_id)
                     ON DELETE RESTRICT ON UPDATE CASCADE
@@ -216,22 +217,42 @@ def test_produto_quantidade_nao_negativa(db):
     db.rollback()
 
 
-def test_produto_quantidade_default_zero(db):
+def test_produto_quantidade_obrigatoria(db):
     cat = Categorias(categoria_nome="Madeiras")
     db.add(cat)
     db.commit()
     db.refresh(cat)
 
+    # Conforme o modelo Produtos, 'quantidade' é obrigatória (NOT NULL e sem default)
     prod = Produtos(
         categoria_id=cat.categoria_id,
         produto_nome="Tábua de Pinus",
         produto_descricao="Tábua aparelhada 3m",
     )
     db.add(prod)
+    with pytest.raises(IntegrityError):
+        db.commit()
+    db.rollback()
+
+
+def test_produto_quantidade_minima_default(db):
+    cat = Categorias(categoria_nome="Ferragens Diversas")
+    db.add(cat)
+    db.commit()
+    db.refresh(cat)
+
+    # Conforme o modelo Produtos, 'quantidade_minima' possui default 5
+    prod = Produtos(
+        categoria_id=cat.categoria_id,
+        produto_nome="Parafuso Francês",
+        produto_descricao="Parafuso 3/8 zincado",
+        quantidade=10,
+    )
+    db.add(prod)
     db.commit()
     db.refresh(prod)
 
-    assert prod.quantidade == 0
+    assert prod.quantidade_minima == 5
 
 
 def test_produto_categoria_inexistente_falha(db):
