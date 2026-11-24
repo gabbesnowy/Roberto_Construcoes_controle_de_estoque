@@ -6,29 +6,46 @@
         <title></title>
         <meta name="description" content="">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <link rel="stylesheet" href="styler1.css">
+        <link rel="stylesheet" href="../src/css/dashboard.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <script src=”../src/js/dashboard.js”></script>
     </head>
     <body>
 
-       <div class = "cabecalho">
-        <h1>Tabela do Estoque</h1>
-       </div>
-        
-        <div class = "container1">
-                <h2>Alerta!!</h2>
-                <p>mensagem</p>
-        </div>
-       
-        <div class = "container2">
-            <p>Categoria</p>
-            <p>nome</p>
-            <p>quantidade em estoque</p>
-        </div>
-       <div class = "container3">
+      <div class = "card">
 
-       </div>
-     
-        
-        
+         <header class = "cabecalho">
+           <h1>Tabela do Estoque</h1>
+
+           <div class = "botoes">
+             <button><i class="fa-solid fa-pen"></i></button>
+
+             <button><i class="fa-solid fa-plus"></i></button>
+
+             <button><i class="fa-solid fa-minus"></i></button>
+
+             <button><i class="fa-solid fa-gear"></i></button>
+
+         </div>
+         </header>
+
+
+         <div class = "alerta">
+                <span class ="tituloalerta">🚨Alerta!🚨</span>
+                <span class ="aviso">mensagem</span>
+         </div>
+       
+         <div class = "tabela">
+            <span class ="cate">Categoria</span>
+            <span class ="nome">Nome</span>
+            <span class ="Qtd">Quantidade em estoque</span>
+         </div>
+
+         <div class = "tabela2">
+         </div>
+
+      </div>
+      
+    
     </body>
 </html>
