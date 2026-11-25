@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-br"> 
-    
-<head>
+    <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
         <title>Login</title> <!-- titulo placeholder-->
@@ -11,30 +10,26 @@
         <link rel="stylesheet" href="../src/css/header.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
         <!--add script aqui-->
-</head>
-    
- <header>
-        <h1>Roberto Construções - Controle de Estoque</h1>
- </header>
-    
-    <body style="overflow-x: hidden;">
-    
-        <div class="salutations"> <!--?-->
-    
-        <h1>Seja bem-vindo!</h1>
-           
-       </div>
+    </head>
+    <body>
 
-    </body>
-    <!-- endopint incorreto, porfavor fix-->
+    <header class = "cabecalho">
+        <h1>Roberto Construções - Controle de Estoque</h1>
+    </header>
+    
+    <div  class="saudacao">
+        <h1>Seja Bem-vindo!</h1>
+    </div>
+    
     <form action="/login" method="POST">
-        
         <label for="username">Nome de usuário:</label>
         <input type="text" id="username" name="username" required>
         <label for="password">Senha:</label>
         <input type="password" id="password" name="password" required>
         <button type="submit" class="submit">Entrar</button>
     </form>
+
+    </body>
 
     <footer>
         <!--add conteudo aqui, nesse caso info de contato.-->

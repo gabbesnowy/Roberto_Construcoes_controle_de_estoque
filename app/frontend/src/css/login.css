@@ -1,36 +1,13 @@
 
 /* refatorar, nesse caso adaptar a header existente em css/header.css */
-header {
+* {
     margin: 0;
-    width: 100%;
-    height: 100px;
+    padding: 0;
     box-sizing: border-box;
-
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 30px;
-
-    background-color: rgb(100, 159, 194);
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.6);
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-
-    font-family: Arial, sans-serif;
-    font-size: 20px;
-    color: #000000;
-
-    z-index: 1000;
+    font-family: "Times New Roman", Times, serif;
 }
 
-
-.salutations{
+.saudacao{
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,16 +21,18 @@ form{
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 300px;
+    width: 600px; /* Removi o width: 300px duplicado */
+    max-width: 90%; /* Bônus: evita que corte em telas pequenas */
+    height: 300px;
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 5px;
     background-color: rgb(202, 236, 255);
-    width: 600px;
-    height: 300px;
+    /* Centralização: tentei fazer do jeito certo*/
     position: fixed;
-    left: 32%; /* centralizar de uma maneira melhor please */
-    top: 25%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 }
 
 label{
@@ -80,48 +59,35 @@ input{
     width: 400px;
     max-width: 90%;
     padding: 14px 20px;
-
     position: absolute;
     bottom: 50px;
     left: 50%;
     transform: translateX(-50%);
-
     background-color: rgb(100, 159, 194);
-
     color: #ffffff;
-
     border: none;
     border-radius: 12px;
-
     font-family: Arial, sans-serif;
     font-size: 18px;
     font-weight: bold;
-
     cursor: pointer;
-
-    box-shadow: 0 5px 12px rgba(32, 180, 134, 0.25);
-
+    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
     transition: all 0.3s ease;
 }
 
 submit:hover {
     background-color: rgb(100, 159, 194);
-
-    box-shadow: 0 8px 18px rgba(32, 180, 134, 0.35);
-
+    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
     transform: translateX(-50%) translateY(-3px);
 }
 
 submit:active {
     transform: translateX(-50%) translateY(1px);
-    box-shadow: 0 2px 5px rgba(32, 180, 134, 0.2);
+    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
 }
 
 submit:focus-visible {
     outline: 3px solid #164b3a;
     outline-offset: 4px;
 }
-
-
-
 
