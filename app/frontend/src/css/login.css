@@ -15,11 +15,7 @@ header {
 
     padding: 0 30px;
 
-    background: linear-gradient(
-        135deg,
-        #affcdc,
-        #8ef0cb
-    );
+    background-color: rgb(100, 159, 194);
 
     border-bottom: 1px solid rgba(255, 255, 255, 0.6);
 
@@ -27,7 +23,7 @@ header {
 
     font-family: Arial, sans-serif;
     font-size: 20px;
-    color: #164b3a;
+    color: #000000;
 
     z-index: 1000;
 }
@@ -51,12 +47,12 @@ form{
     padding: 20px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    background-color: #d4fdec;
+    background-color: rgb(202, 236, 255);
     width: 600px;
     height: 300px;
     position: fixed;
-    left: 32%;
-    top: 30%;
+    left: 25%;
+    top: 25%;
 }
 
 label{
@@ -89,11 +85,7 @@ input{
     left: 50%;
     transform: translateX(-50%);
 
-    background: linear-gradient(
-        135deg,
-        #38d9a9,
-        #20b486
-    );
+    background-color: rgb(100, 159, 194);
 
     color: #ffffff;
 
@@ -112,11 +104,7 @@ input{
 }
 
 submit:hover {
-    background: linear-gradient(
-        135deg,
-        #20b486,
-        #15976e
-    );
+    background-color: rgb(100, 159, 194);
 
     box-shadow: 0 8px 18px rgba(32, 180, 134, 0.35);
 
@@ -150,12 +138,8 @@ footer {
     flex-direction: column;
 
     padding: 15px 20px;
-
-    background: linear-gradient(
-        135deg,
-        #affcdc,
-        #8ef0cb
-    );
+    
+    background-color: rgb(100, 159, 194);
 
     border-top: 1px solid rgba(255, 255, 255, 0.6);
 
@@ -163,7 +147,7 @@ footer {
 
     font-family: Arial, sans-serif;
     font-size: 13px;
-    color: #164b3a;
+    color: #000000;
 
     text-align: center;
 
