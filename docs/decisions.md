@@ -19,7 +19,7 @@ Tentar configuração de maquina em paralelo
 # DEC 002: Estrutura de aplicação (linguagens)
 - Data: 17/11/2026
 - Assunto: Estrutura
-- Status: Não definido
+- Status: Aceito em 19/11/2026
 
 ## Contexo
 O cliente so quer um sistema funcional, um simples controle de estoque. As lingaugens já foram definidar asntes cabe agora a elas serem escritas em documentação as linguagens que utilizaremos.
@@ -48,3 +48,28 @@ supertipos e subtipos. Realizar essa mudança agora seria de maior vantagem cons
 ## Solução proposta
 Manter a migrations atuais e começar a desenvolver o banco com o novo modelo, realizar essa muda
 
+# DEC 003: Testes e qualidade
+- Data: 22/11/2026
+- Assunto: Desenvolvimento, testes e controle de qualdiade
+- Status Não definido
+
+## Contexto
+O front ainda está em desenvolvimento, precisamos uma maneira de testar a api de forma mais prática
+
+## Solução proposta
+Usar bliblioetca jinja2 para templates, permitindo a facil visualização dos endpoint e  apresentação (caso necessário)
+O usa da bliblioteca é simples e facil de aprender.
+
+# DEC 004: Modificação de datatype em banco de dados
+- Data: 22/11/2026
+- Assunto: banco de dados
+- Status: Aceito em 22/11/2026
+
+## Contexo
+Modificar o datatype nas tabelas `categorias` e `produtos` de smallint -> int. Fazer isso já prevendo em um caso de ponta, onde, devido
+a um ataque de ocultistas, o cliente decide, via pyschose induzida por feitiçaria, criar mais de 32,767 categorias e ter mais de 32,767 produtos.
+Embora smallint é um valor econômico no banco de dados, acredito INT ser a opção mais blindada contra o futuro, sabendo que o limite de um valor integer
+é de 2,147,483,647.
+
+## Solução Proposta
+Trocar os datatypes nas tabelas `categorias` e `produtos` para integer.

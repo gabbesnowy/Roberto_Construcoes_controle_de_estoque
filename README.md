@@ -35,4 +35,15 @@ Documentação atual ainda não suporta venv's
     ```text
     pip install -r requirements.txt
     ```
+
+## Adicionar todas as seeds e shema manualmente
+Sei que o projeto usa alembic mas configurar seu startup automatico foge do escopo atual (MVP)
+
+- Rodar schema.sql através do SGDB.
+- rodar as seeds em ordem através do SGBD
+
+# Testar aplicação
+
+- rodar uvicorn app.backend.main:app --reload
+- Profit
 # Software propietário, todos direitos reservados.

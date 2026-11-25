@@ -23,7 +23,7 @@ CREATE TABLE administradores (
 -- Somente armazena a categoria do item. Nova categoria = novo INSERT.
 
 CREATE TABLE categorias (
-    categoria_id SMALLINT GENERATED ALWAYS AS IDENTITY,
+    categoria_id INT GENERATED ALWAYS AS IDENTITY,
     categoria_nome VARCHAR(50) NOT NULL,
 
     CONSTRAINT pk_categoria_id
@@ -34,18 +34,23 @@ CREATE TABLE categorias (
 
 -- MIGRATION 003: domain quantidade_nao_negativa
 -- Regra obedecida por todas as tabelas: quantidade >= 0
-CREATE DOMAIN quantidade_nao_negativa AS SMALLINT
+CREATE DOMAIN quantidade_nao_negativa AS BIGINT
     CONSTRAINT quantidade_nao_negativa_check CHECK (VALUE >= 0);
+
+-- MIGRATION 009: create domain quantdade_minima_nao_negativa
+CREATE DOMAIN quantidade_minima_nao_negativa AS INT
+    CONSTRAINT quantidade_minima_nao_negativa_check CHECK (VALUE >= 0);
 
 -- MIGRATION 004: tabela produtos (tabela mestre)
 -- Filtragem por categoria_id -> categorias
 
 CREATE TABLE produtos (
-    produto_id SMALLINT GENERATED ALWAYS AS IDENTITY,
-    categoria_id SMALLINT NOT NULL,
+    produto_id INT GENERATED ALWAYS AS IDENTITY,
+    categoria_id INT NOT NULL,
     produto_nome VARCHAR(50) NOT NULL,
     produto_descricao VARCHAR(500) NOT NULL,
     quantidade quantidade_nao_negativa NOT NULL,
+    quantidade_minima quantidade_minima_nao_negativa NOT NULL,
     criado_em TIMESTAMPTZ NOT NULL DEFAULT NOW(),
 
     CONSTRAINT pk_produto_id
@@ -94,9 +99,9 @@ INSERT INTO categorias (categoria_nome) VALUES
     ('Ferramentas');
 
 -- seed_003: produtos
-INSERT INTO produtos (categoria_id, produto_nome, produto_descricao, quantidade) VALUES
-    (1, 'hidraulico1', 'descrição1', 10),
-    (1, 'hidraulico2', 'descrição2', 20),
-    (2, 'eletrico1',  'descrição3', 0),
-    (3, 'madeira1',   'madeira2',   30),
-    (4, 'ferramenta1','ferramenta_muito_boa', 3);
+INSERT INTO produtos (categoria_id, produto_nome, produto_descricao, quantidade, quantidade_minima) VALUES
+    (1, 'hidraulico1', 'descrição1', 10, 5),
+    (1, 'hidraulico2', 'descrição2', 20, 4),
+    (2, 'eletrico1',  'descrição3', 0, 3),
+    (3, 'madeira1',   'madeira2',   30, 2),
+    (4, 'ferramenta1','ferramenta_muito_boa', 3, 1);
