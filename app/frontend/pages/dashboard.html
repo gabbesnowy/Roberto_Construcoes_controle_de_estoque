@@ -9,7 +9,6 @@
         <link rel="stylesheet" href="../src/css/dashboard.css">
         <link rel="stylesheet" href="../src/css/header.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <script src="../src/js/dashboard.js"></script>
     </head>
     <body>
 
@@ -18,21 +17,25 @@
          <header class = "cabecalho">
            <h1>Tabela do Estoque</h1>
            
-           <div class = "botoes">
-             <button id = "cadastrar"><i class="fa-solid fa-pen"></i></button>
+          <div class="botoes">
+  
+          <button id="cadastrar" class="open-modal" data-modal="cadastro">
+          <i class="fa-solid fa-pen"></i>
+          </button>
 
-             <button id = "remover"><i class="fa-solid fa-minus"></i></button>
-
-             <button id = "configuracoes"><i class="fa-solid fa-gear"></i></button>
+          <button id="remover"><i class="fa-solid fa-minus"></i></button>
+          <button id="configuracoes"><i class="fa-solid fa-gear"></i></button>
          </div>
          </header>
          
-         <dialog id="cadastrar">
-          <h2>Cadastro de produto</h2>
-          <p>Nome: <input type="text" id="nome-produto"></p>
-          <p>Categoria: <input type="text" id="categoria-produto"></p>
-          <p>Quantidade: <input type="number" id="quantidade-produto"></p>
-           
+        <dialog id="cadastro">
+         <h2>Cadastro de produto</h2>
+         <p>Nome: <input type="text" id="nome-produto"></p>
+         <p>Categoria: <input type="text" id="categoria-produto"></p>
+         <p>Quantidade: <input type="number" id="quantidade-produto"></p>
+  
+  
+         <button id="btn-cancelar" type="button">Cancelar</button>
         </dialog>
 
          <div class = "alerta">
@@ -51,7 +54,7 @@
 
       </div>
       
-    
+    <script src="../src/js/dashboard.js"></script>
     </body>
     <!-- add footer aqui-->
 </html>
