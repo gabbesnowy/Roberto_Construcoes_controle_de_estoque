@@ -9,20 +9,11 @@ body {
     background-color: rgb(100, 159, 194);
 }
 
-.cabecalho {
-    display: flex;
-    justify-content: space-between;
-    align-items: center; 
-    padding: 20px 20px 20px 20px; 
-    background-color: rgb(100, 159, 194);
-}; 
-
-
 .botoes {
     display: flex;
     justify-content: flex-end;
 }
-
+/* refatorar todos os butões */
 .botoes button {
     display: inline-flex; 
     align-items: center;  
