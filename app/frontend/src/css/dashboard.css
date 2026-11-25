@@ -9,6 +9,15 @@ body {
     background-color: rgb(100, 159, 194);
 }
 
+
+.modal-header {
+    background-color: rgb(60, 144, 192);
+    color: rgb(75, 114, 150);
+    border:2px solid rgb(45, 93, 121); 
+    padding: 12px 20px;
+
+}
+
 .botoes {
     display: flex;
     justify-content: flex-end;
