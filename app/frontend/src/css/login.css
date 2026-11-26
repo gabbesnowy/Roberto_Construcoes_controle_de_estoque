@@ -9,11 +9,13 @@
 
 .saudacao{
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
     position: absolute;
     top: 15%;
-    left: 41.5%;
+    left: 50%;
+    transform: translate(-50%);
 }
 
 form{
