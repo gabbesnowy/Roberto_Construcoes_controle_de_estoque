@@ -31,10 +31,15 @@ dialog::backdrop {
 }
 
 dialog {
-    border: none;
     width: 400px;
-    border-radius: 8px;
+    border: 2px solid rgb(45, 93, 121);
+    border-radius: 12px; 
     padding: 18px;
+    position: fixed;
+    inset: 0;              
+    margin: auto;          
+    height: fit-content;
+    background-color:  rgb(233, 247, 255);
 }
 
 .modal-header {
@@ -54,7 +59,23 @@ dialog {
 .close-modal {
     background-color: rgb(74, 128, 160);
     color: white;
-    border: 2px solid rgb(45, 93, 121); 
+    border: 2px solid rgb(45, 93, 121);
+    border-radius: 8px; 
+}
+
+.close-modal:hover {
+    background-color: rgb(60, 105, 132);
+}
+
+#btn-cadastrar {
+    background-color: rgb(74, 128, 160);
+    color: white;
+    border: 2px solid rgb(45, 93, 121);
+    border-radius: 8px; 
+}
+
+#btn-cadastrar:hover {
+    background-color: rgb(60, 105, 132);
 }
 
 .modal-body {
@@ -62,8 +83,6 @@ dialog {
     flex-direction: column;
     gap: 15px;
 }
-
-
 
 .botoes {
     display: flex;
