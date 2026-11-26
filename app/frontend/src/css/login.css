@@ -1,4 +1,4 @@
-
+@import url("./buttons.css");
 /* refatorar, nesse caso adaptar a header existente em css/header.css */
 * {
     margin: 0;
@@ -57,39 +57,12 @@ input{
     font-size: 16px;
 }
 
-.submit {
-    width: 400px;
-    max-width: 90%;
-    padding: 14px 20px;
-    position: absolute;
-    bottom: 50px;
-    left: 50%;
-    transform: translateX(-50%);
-    background-color: rgb(100, 159, 194);
-    color: #ffffff;
-    border: none;
-    border-radius: 12px;
-    font-family: Arial, sans-serif;
+.botoes {
+    display: flex;
+    justify-content: center;
+}
+
+.botoes button {
+    padding: 14px 28px;
     font-size: 18px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
-    transition: all 0.3s ease;
 }
-
-submit:hover {
-    background-color: rgb(100, 159, 194);
-    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
-    transform: translateX(-50%) translateY(-3px);
-}
-
-submit:active {
-    transform: translateX(-50%) translateY(1px);
-    box-shadow: 0 8px 18px rgba(100, 159, 194, 0.1);
-}
-
-submit:focus-visible {
-    outline: 3px solid #164b3a;
-    outline-offset: 4px;
-}
-
