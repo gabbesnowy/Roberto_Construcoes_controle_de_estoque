@@ -1,3 +1,8 @@
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+}
+
 .botoes button {
     display: inline-flex; 
     align-items: center;  

@@ -84,11 +84,8 @@ dialog {
     gap: 15px;
 }
 
-.botoes {
-    display: flex;
-    justify-content: flex-end;
-}
 /* refatorar todos os butões */
+/*ja fiz isso-gabbe*/
 .botoes button:hover {
     background-color: rgb(55, 176, 231);
 }
