@@ -11,7 +11,7 @@
         <link rel="stylesheet" href="../src/css/buttons.css">
         <link rel="stylesheet" href="../src/css/footer.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-        <!--add script aqui-->
+        <script src="../src/js/login.js" defer></script>
     </head>
     <body>
 
@@ -25,11 +25,11 @@
     
     <form action="/login" method="POST">
         <label for="username">Nome de usuário:</label>
-        <input type="text" id="username" name="username" required>
+        <input type="text" id="username" name="username" placeholder="Digite seu nome de usuário" required>
         <label for="password">Senha:</label>
-        <input type="password" id="password" name="password" required>
+        <input type="password" id="password" name="password" placeholder="Digite sua senha" required>
         <div class="botoes">
-            <button type="button">Entrar</button>
+            <button type="button" onclick="logar()">Entrar</button>
         </div>
         
     </form>
