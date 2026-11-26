@@ -9,14 +9,61 @@ body {
     background-color: rgb(100, 159, 194);
 }
 
+*:not(dialog) {
+    font-family: "Times New Roman", Times, serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.open-modal {
+    background-color: #89b9e6;
+    color:#2a2a2c;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+dialog {
+    border: none;
+    width: 400px;
+    border-radius: 8px;
+    padding: 18px;
+}
 
 .modal-header {
-    background-color: rgb(60, 144, 192);
-    color: rgb(75, 114, 150);
-    border:2px solid rgb(45, 93, 121); 
-    padding: 12px 20px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   margin-bottom: 16px;
 
 }
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #2a2a2c;
+}
+
+.close-modal {
+    background-color: rgb(74, 128, 160);
+    color: white;
+    border: 2px solid rgb(45, 93, 121); 
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+
 
 .botoes {
     display: flex;

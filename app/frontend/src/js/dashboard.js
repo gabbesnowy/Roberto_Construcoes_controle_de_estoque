@@ -10,9 +10,9 @@ openButtons.forEach(button => {
     });
 });
 
-const closseButtons = document.querySelectorAll('.close-modal');
+const closeButtons = document.querySelectorAll('.close-modal');
 
-closeButtins.forEach(button =>{
+closeButtons.forEach(button =>{
     button.addEventListener('click' , () =>{
          const modalId = button.getAttribute("data-modal");
          const modal = document.getElementById(modalId);
@@ -21,3 +21,8 @@ closeButtins.forEach(button =>{
          modal.close();
     });
 });
+
+const btconf = document.getElementById('configuracoes');
+btconf.addEventListener('click', function() {
+        window.location.href = 'config.html';
+    });
