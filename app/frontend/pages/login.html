@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Login</title>
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../src/css/login.css">
+        <link rel="stylesheet" href="../src/css/header.css">
+        <link rel="stylesheet" href="../src/css/buttons.css">
+        <link rel="stylesheet" href="../src/css/footer.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+        <script src="../src/js/api.js" defer></script>
+        <script src="../src/js/login.js" defer></script>
+    </head>
+    <body>
+
+    <header class="cabecalho">
+        <h1>Roberto Construções - Controle de Estoque</h1>
+    </header>
+
+    <div class="saudacao">
+        <h1>Seja Bem-vindo!</h1>
+    </div>
+
+    <form id="form-login">
+        <label for="username">Nome de usuário:</label>
+        <input type="text" id="username" name="username"
+               placeholder="Digite seu nome de usuário"
+               autocomplete="username" maxlength="30" required>
+
+        <label for="password">Senha:</label>
+        <input type="password" id="password" name="password"
+               placeholder="Digite sua senha"
+               autocomplete="current-password" required>
+
+        <div class="botoes">
+            <button type="submit">Entrar</button>
+        </div>
+
+        <button type="button" id="abrir-setup" class="link-acao">
+            Primeiro acesso? Criar administrador
+        </button>
+    </form>
+
+    <form id="form-setup" hidden>
+        <h2 class="form-titulo">Primeiro acesso</h2>
+
+        <label for="setup-nome">Nome do administrador:</label>
+        <input type="text" id="setup-nome" name="setup-nome"
+               placeholder="Digite o nome do administrador"
+               autocomplete="username" maxlength="30" required>
+
+        <label for="setup-senha">Senha:</label>
+        <input type="password" id="setup-senha" name="setup-senha"
+               placeholder="Mínimo de 6 caracteres"
+               autocomplete="new-password" minlength="6" maxlength="72" required>
+
+        <label for="setup-confirmar">Confirmar senha:</label>
+        <input type="password" id="setup-confirmar" name="setup-confirmar"
+               placeholder="Repita a senha"
+               autocomplete="new-password" minlength="6" maxlength="72" required>
+
+        <div id="setup-feedback" class="feedback" role="status" aria-live="polite"></div>
+
+        <div class="botoes">
+            <button type="submit" id="btn-criar-admin">Criar administrador</button>
+        </div>
+
+        <button type="button" id="voltar-login" class="link-acao">
+            Já existe administrador? Voltar ao login
+        </button>
+    </form>
+
+    <footer class="footer">
+        <p>&copy; 2026 Roberto Construções — </p>
+    </footer>
+
+    </body>
+</html>

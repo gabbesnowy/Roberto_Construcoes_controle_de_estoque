@@ -35,6 +35,30 @@ Documentação atual ainda não suporta venv's
     ```text
     pip install -r requirements.txt
     ```
+
+## Adicionar todas as seeds e shema manualmente
+Sei que o projeto usa alembic mas configurar seu startup automatico foge do escopo atual (MVP)
+
+- Rodar schema.sql através do SGDB.
+- rodar as seeds em ordem através do SGBD
+
+# Testar aplicação
+```bash
+uvicorn app.backend.main:app --reload
+```
+```bash
+python3 -m http.server 6969
+```
+
+## DEPLOY
+
+APLICAÇÃO PRECISA TER MODIFCAÇÃO EM TODAS AS PROPIEDADES DE LOCALHOST
+ALGUNS ARQUIVOS TALVEZ PRECISA MUDAR DE DIRETORIOS COMO O dashboard.html
+MODIFCAÇÃO EM DATABASE_URL EM database.py e main.py
+ALEMBIC NÃO SERÁ UTILIZADO (a não ser que seja absolutamente necessário), UTILIZAR
+schema.sql EM DIR database/
+
+# Software propietário, todos direitos reservados.
 # Software propietário, todos direitos reservados.
 
 

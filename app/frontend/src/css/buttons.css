@@ -1,0 +1,23 @@
+.botoes {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.botoes button {
+    display: inline-flex; 
+    align-items: center;  
+    gap: 8px;             
+    
+    padding: 8px 16px; 
+    background-color: rgb(74, 128, 160);
+    color: white;
+    border: 2px solid rgb(45, 93, 121); 
+    border-radius: 5px; 
+    font-weight: bold;
+    cursor: pointer;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.botoes button:hover {
+    background-color: rgb(55, 176, 231);
+}

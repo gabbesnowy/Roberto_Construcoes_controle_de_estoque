@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Times New Roman", Times, serif;
+}
+/* So aparece se não existir adm */
+[hidden] {
+    display: none !important;
+}
+
+.saudacao{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 15%;
+    left: 50%;
+    transform: translate(-50%);
+}
+/* forms refatorados */
+/* manjo pouco mas manjo ainda */
+#form-login,
+#form-setup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 600px;
+    max-width: 90%;
+    max-height: calc(100vh - 40px);
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: rgb(202, 236, 255);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    overflow-y: auto;
+    z-index: 1;
+}
+
+#form-login {
+    height: 300px;
+}
+
+#form-setup label,
+#form-login label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    font-size: 17px;
+    align-self: flex-start;
+}
+
+#form-setup input,
+#form-login input {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    height: 15px;
+    font-size: 16px;
+}
+
+.form-titulo {
+    align-self: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+}
+
+.feedback {
+    align-self: stretch;
+    min-height: 22px;
+    margin-bottom: 10px;
+    font-size: 15px;
+    text-align: center;
+}
+
+.feedback.erro {
+    color: #a1121b;
+    font-weight: bold;
+}
+
+.feedback.sucesso {
+    color: #176b2d;
+    font-weight: bold;
+}
+
+#form-setup .botoes,
+#form-login .botoes {
+    justify-content: center;
+    margin-top: 8px;
+}
+
+#form-setup .botoes button,
+#form-login .botoes button {
+    padding: 14px 28px;
+    font-size: 18px;
+}
+
+#form-setup .botoes button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.link-acao {
+    align-self: center;
+    margin-top: 12px;
+    border: 0;
+    background: transparent;
+    color: #2d5d79;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+    text-decoration: underline;
+}
