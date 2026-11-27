@@ -19,9 +19,9 @@ app = FastAPI(
 )
 
 # Caminho absoluto para o template nao depender do diretorio de execucao
-templates = Jinja2Templates(
-    directory=str(Path(__file__).resolve().parent / "templates")
-)
+# templates = Jinja2Templates(
+#     directory=str(Path(__file__).resolve().parent / "templates")
+# )
 
 app.add_middleware(
     # Temporario enquanto o frontend nao e definido
