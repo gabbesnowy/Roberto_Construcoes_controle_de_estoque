@@ -4,3 +4,28 @@
     box-sizing: border-box;
     font-family: "Times New Roman", Times, serif;
 }
+
+#btn-tema{
+    position: fixed;
+    left: 10px;
+    top: 100px;
+    width: 100px;
+    height: 50px;
+}
+
+#btn-deslogar{
+    position: fixed;
+    left: 10px;
+    top: 200px;
+    width: 100px;
+    height: 50px;
+}
+
+.botoes button {
+    padding: 14px 28px;
+    font-size: 18px;
+}
+
+.botoes button:hover {
+    background-color: rgb(55, 176, 231);
+}
