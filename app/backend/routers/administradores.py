@@ -61,7 +61,7 @@ def _criar(db: Session, dados: AdministradorCreate) -> Administradores:
 
 # ---------- bootstrap / autenticação ----------
 
-
+# Reescrever pós mvp
 @auth_router.post(
     "/setup",
     response_model=AdministradorResponse,
