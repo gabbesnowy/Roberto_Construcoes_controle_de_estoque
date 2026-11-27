@@ -112,13 +112,12 @@ todo: add contexto sobre cada dep
 - profit
 
 ## Testar backend + endpoints
-
-dentro do dir backend/
-```text
-fastpai dev main.py
+na raiz do projeto
+```bash
+uvicorn app.backend.main:app --reload
 ```
 
-documentação sobre fastpai dentro de `docs/`
+documentação sobre fastapi dentro de `docs/`
 
 # Banco de dados
 
