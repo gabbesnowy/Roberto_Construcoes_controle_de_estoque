@@ -21,5 +21,5 @@ document.getElementById('btn-deslogar').addEventListener('click', function () {
 document.getElementById('btn-tema').addEventListener('click', function () {
   document.body.classList.toggle('tema-escuro');
 });
-// carrega adn atual
+// carrega adm atual
 carregarAdministrador();
