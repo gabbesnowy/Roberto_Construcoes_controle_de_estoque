@@ -22,7 +22,9 @@ Documentação atual ainda não suporta venv's
     docker ps
     ```
 3. Criar conexões com o banco de dados através do dbeaver
-4. configurar ambiente virtual python:
+4. Criar banco de dados com schema.sql
+5. Popular com seeds (opcional)
+6. configurar ambiente virtual python:
     ```text
     python3 -m venv .venv
     ```
