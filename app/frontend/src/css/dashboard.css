@@ -132,6 +132,63 @@ dialog {
     background-color: rgb(255, 255, 255);
     width: 100%;
     height: 500px;
-    border: 1px solid #333; 
-    border-radius: 0 0 8px 8px; 
+    border: 1px solid #333;
+    border-radius: 0 0 8px 8px;
+}
+
+
+.tabela .acoes {
+    min-width: 170px;
+    text-align: right;
+}
+
+.tabela2 {
+    overflow-y: auto;
+    padding: 0;
+}
+
+.tabela-estoque {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabela-estoque td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.tabela-estoque td.acoes {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.tabela-estoque button {
+    border: none;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+    background-color: #89b9e6;
+    color: #2a2a2c;
+}
+
+.tabela-estoque button.excluir {
+    background-color: #e63946;
+    color: #fff;
+}
+
+.tabela-estoque button:hover {
+    filter: brightness(0.95);
+}
+
+#btn-nova-categoria {
+    padding: 4px 8px;
+    cursor: pointer;
+}
+
+.vazio {
+    padding: 20px;
+    text-align: center;
+    color: #555;
 }

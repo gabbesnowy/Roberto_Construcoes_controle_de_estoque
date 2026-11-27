@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-br">
     <head>
         <meta charset="utf-8">
         <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -14,54 +14,68 @@
     </head>
     <body>
 
-      <div class = "card">
+      <div class="card">
 
-         <header class = "cabecalho">
+         <header class="cabecalho">
            <h1>Tabela do Estoque</h1>
-           
-          <div class="botoes">
-  
-          <button id="cadastrar" class="open-modal" data-modal="cadastro">
-          <i class="fa-solid fa-pen"></i>
-          </button>
 
-          <button id="remover"><i class="fa-solid fa-minus"></i></button>
-          <button id="configuracoes"><i class="fa-solid fa-gear"></i></button>
-         </div>
+          <div class="botoes">
+            <button id="cadastrar" class="open-modal" title="Cadastrar produto">
+              <i class="fa-solid fa-plus"></i>
+            </button>
+
+            <button id="atualizar" title="Atualizar lista">
+              <i class="fa-solid fa-rotate"></i>
+            </button>
+
+            <button id="configuracoes" title="Configurações">
+              <i class="fa-solid fa-gear"></i>
+            </button>
+          </div>
          </header>
-         
+
         <dialog id="cadastro">
-         <h2>Cadastro de produto</h2>
-         <p>Nome: <input type="text" id="nome-produto"></p>
-         <p>Categoria: <input type="text" id="categoria-produto"></p>
-         <p>Quantidade: <input type="number" id="quantidade-produto"></p>
-  
-  
-         <button id="btn-cancelar" class="close-modal" data-modal="cadastro" type="button">Cancelar</button>
-         <button id="btn-cadastrar" type="button">cadastrar</button>
+         <h2 id="titulo-modal">Cadastro de produto</h2>
+         <input type="hidden" id="produto-id">
+
+         <p>Nome: <input type="text" id="nome-produto" maxlength="50" required></p>
+         <p>Descrição: <input type="text" id="descricao-produto" maxlength="500" required></p>
+         <p>
+           Categoria:
+           <select id="categoria-produto" required></select>
+           <button id="btn-nova-categoria" type="button" title="Nova categoria">+</button>
+         </p>
+         <p>Quantidade: <input type="number" id="quantidade-produto"
+             min="0" max="2147483647" value="0" required></p>
+         <p>Mínimo: <input type="number" id="minimo-produto"
+             min="0" max="2147483647" value="5" required></p>
+
+         <button id="btn-cancelar" class="close-modal" type="button">Cancelar</button>
+         <button id="btn-cadastrar" type="button">Cadastrar</button>
         </dialog>
 
-         <div class = "alerta">
-                <span class ="tituloalerta">Alerta</span> <!-- emojis removidos, emojis tira o teor mais profissional da aplicação e deixa uma cara -->
-                <span class ="aviso">mensagem</span>      <!--muito paia de vibe code, mesmo que gen ai não estja sido usada.-->
-         </div>
-       
-         <div class = "tabela">
-            <span class ="cate">Categoria</span>
-            <span class ="nome">Nome</span>
-            <span class ="Qtd">Quantidade em estoque</span>
+         <div class="alerta">
+                <span class="tituloalerta">Alerta</span>
+                <span class="aviso" id="aviso">Carregando...</span>
          </div>
 
-         <div class = "tabela2">
+         <div class="tabela">
+            <span class="cate">Categoria</span>
+            <span class="nome">Nome</span>
+            <span class="Qtd">Quantidade</span>
+            <span class="min">Mínimo</span>
+            <span class="acoes">Ações</span>
          </div>
+
+         <div class="tabela2" id="lista-produtos"></div>
 
       </div>
-      
 
-    <script src="../src/js/dashboard.js"></script>
-    </body>
-    <!-- add footer aqui-->
-       <footer class="footer">
+      <footer class="footer">
         <p>&copy; 2026 Roberto Construções — </p>
       </footer>
+
+      <script src="../src/js/api.js"></script>
+      <script src="../src/js/dashboard.js"></script>
+    </body>
 </html>
