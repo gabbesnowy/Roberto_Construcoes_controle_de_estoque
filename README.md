@@ -60,13 +60,15 @@ MODIFCAÇÃO EM DATABASE_URL EM database.py e main.py
 ALEMBIC NÃO SERÁ UTILIZADO (a não ser que seja absolutamente necessário), UTILIZAR
 schema.sql EM DIR database/
 
-### COnfigurações
+### Configurações
 
 add SECRET_KEY e DATABASE_URL a configurações do vercel
 
 
 # Software propietário, todos direitos reservados.
 # Software propietário, todos direitos reservados.
+
+
 
 
 # como criar um servidor hibrido
