@@ -1,2 +1,16 @@
+[project]
+name = "roberto-construcoes"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "sqlalchemy",
+    "alembic",
+    "pydantic",
+    "python-multipart",
+    "jinja2",
+]
+
 [tool.vercel]
 entrypoint = "app.backend.main:app"
