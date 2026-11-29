@@ -1,0 +1,2 @@
+[tool.vercel]
+entrypoiny = "app.backend.main:app"

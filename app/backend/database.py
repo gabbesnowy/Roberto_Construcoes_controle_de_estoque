@@ -12,12 +12,22 @@ POSTGRES_USER = os.getenv("POSTGRES_USER")
 POSTGRES_PASSWORD = os.getenv("POSTGRES_PASSWORD")
 POSTGRES_DB = os.getenv("POSTGRES_DB")
 POSTGRES_PORT = os.getenv("POSTGRES_PORT")
+DATABASE_URL = os.getenv("DATABASE_URL")
 
-# localhost por enquanto em ambient dev, modificar depois
-DATABASE_URL = (
-    f"postgresql+psycopg://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
-    f"@localhost:{POSTGRES_PORT}/{POSTGRES_DB}"
-)
+# config de database, utilizar url do supabase
+if not DATABASE_URL:
+    DATABASE_URL = (
+        f"postgresql+psycopg://{POSTGRES_USER}:{POSTGRES_PASSWORD}"
+        f"@localhost:{POSTGRES_PORT}/{POSTGRES_DB}"
+    )
+elif DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgres://", "postgresql+psycopg://", 1
+    )
+elif DATABASE_URL.startswith("postgresql://"):
+    DATABASE_URL = DATABASE_URL.replace(
+        "postgresql://", "postgresql+psycopg://", 1
+    )
 
 # Cria o motor de conexão com o banco de dados
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)
