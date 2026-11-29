@@ -73,6 +73,7 @@ add SECRET_KEY e DATABASE_URL a configurações do vercel
 
 # como criar um servidor hibrido
 
+
 <h2>Sites e videos para aprender o termux</h2>
 
 - **Termux Wiki (Getting Started)**: A documentação oficial. Explica o que é o Termux, como ele funciona no Android (sem root) e quais são os primeiros passos.
