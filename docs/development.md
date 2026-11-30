@@ -12,10 +12,10 @@ Como criar e utilizar cada branch:
 ## Commits
 Usamamos conventional commits
 
-`feat:` Quando o codigo adiciona uma nova feature
-`fix:` Quando o codigo conserta um erro
-`docs:` Para adicionar/atualizar documentação
-`chore:` Para realizar uma chore
+- `feat:` Quando o codigo adiciona uma nova feature
+- `fix:` Quando o codigo conserta um erro
+- `docs:` Para adicionar/atualizar documentação
+- `chore:` Para realizar uma chore
 
 # Fluxo de aplicação
 ```text
@@ -57,18 +57,17 @@ Usamamos conventional commits
 ```
 # Requisições do cliente:
 
-Separado por sessões, nesse caso diferentes tabelas
+1. Um controle de estoque onde se pode seperar produtos por categoria
+2. Seção de categorias deve ser escalavel, o cliente deve criar quantas categorias ele deseja (Na verdade ele pode ter até 2,147,483,647 categorias)
+3. Seção de descrição onde se pode adicionar informações sobre o produto
+4. Sistema de alerta quando um produto fica com pouco estoque
 
-todo: perguntar em quantas separações ele quer, nesse caso separar os produtos em categorias cada categoria é sua propia tabela
-tabelas sugeridas:
-1. produtos_eletricos(fios) `faremos essa`
-2. produtos_hidraulicos `faremos essa`
-3. materias de construção `perguntar sobre`
-3. produtos_canos(ou tourneiras) `perguntar sobre`
-4. todos_produto(tabela para visualizar todos os produtos) `faremos essa`
-5. administradores(tabela que serve para realizar autenticações a aplicação) `faremos essa`
-6. Outros `perguntar sobre`
-A quinta tabela é uma camada adicional de segurança.
+OBS: quantidade minima para alerta deve ser configuravel de produto para produto, 1000 pregos deve ser pouco, 3 martelos também deve ser pouco
+Cliente não fez essa requisição mas ela deve existir para aplicação funcionar como o cliente entende.
+
+Sistema de segurança e autênticação, uma simples camada adicional de segurança preservando a trindade CIA.
+O cliente prefere um deploy fisico, fazendo o uso de um dispositivo local, mas para responder à atividade iremos realizar um deploy tempoŕario a nuvem.
+
 
 Sistema de notificação quando produtos estão acabando.
 Perguntar como essa notificação poderá ser feita.
@@ -117,14 +116,15 @@ na raiz do projeto
 uvicorn app.backend.main:app --reload
 ```
 
-documentação sobre fastapi dentro de `docs/`
+documentação sobre api dentro de `docs/`
+```text
+http://localhost:PORTA/docs
+```
 
 # Banco de dados
 
 - PostgreSQL
 
-TODO: atualizar modelo
-Modelo do banco de dados (não completo)
 ```text
 ┌───────────────────────────────────────────────────────────────────────────────────┐
 │  administradores                                                                  │
@@ -207,9 +207,7 @@ HTML/CSS/JS                 PostgreSQL
 - docker
 - dbeaver
 
-# Configurar ambiente
-
-Documentação atual ainda não suporta venv's
+# Configurar ambiente local
 
 1. Criar arquivo .env e popular com os conteúdos de .env.example
 2. Subir container docker:
@@ -222,7 +220,7 @@ Documentação atual ainda não suporta venv's
     ```
 3. Criar conexões com o banco de dados através do dbeaver
 4. Criar banco de dados com schema.sql
-5. Popular com seeds (opcional)
+5. Popular com seeds (opcional) seeds de adm não funcionam
 6. configurar ambiente virtual python:
     ```text
     python3 -m venv .venv
@@ -237,11 +235,12 @@ Documentação atual ainda não suporta venv's
     pip install -r requirements.txt
     ```
 
-## Adicionar todas as seeds e shema manualmente
-Sei que o projeto usa alembic mas configurar seu startup automatico foge do escopo atual (MVP)
+## Adicionar todas as seeds e schema manualmente
+Sei que o projeto usa alembic mas configurar seu startup automatico foge do escopo atual.
 
 - Rodar schema.sql através do SGDB.
 - rodar as seeds em ordem através do SGBD
+- NÃO RODAR SEED_001
 
 # Testar aplicação
 ```bash
@@ -256,6 +255,7 @@ python3 -m http.server 6969
 - add SECRET_KEY e DATABASE_URL a configurações do vercel
 - Rodar migrações contra o banco de dados na supabase
 - configurar o database_url com o URL do banco de dados hospedado
+- PURGAR TUDO DEPOIS DE DEPLOYMENT
 
 # Software propietário, todos direitos reservados.
 

@@ -40,7 +40,7 @@ experiência com o banco.
 # DEC 003: Mudar relacionamento no banco de dados
 - Data: 17/11/2026
 - Assunto: Banco de dados
-- Status: Não definido
+- Status: Aceito em 17/11/2026
 ## Contexto
 Após melhor pesquisa foi descoberda uma melhor maneira de modelar o banco de dados, utilizando
 supertipos e subtipos. Realizar essa mudança agora seria de maior vantagem considerando o retrabalho vs estrutura escalavel
@@ -51,7 +51,7 @@ Manter a migrations atuais e começar a desenvolver o banco com o novo modelo, r
 # DEC 003: Testes e qualidade
 - Data: 22/11/2026
 - Assunto: Desenvolvimento, testes e controle de qualdiade
-- Status Não definido
+- Status: Aceito em 22/11/2026
 
 ## Contexto
 O front ainda está em desenvolvimento, precisamos uma maneira de testar a api de forma mais prática
