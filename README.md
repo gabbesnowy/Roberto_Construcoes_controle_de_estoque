@@ -26,9 +26,7 @@
     3. **Painel de Alertas de Reposição (Estoque Baixo):**
     -   O sistema compara automaticamente se quantidade <= quantidade_minima.
     -   Quando o estoque atinge esse nível crítico, o produto entra na lista de alertas com destaque visual, avisando que é hora de reabastecer.
-    4. **Filtros e Busca:**
-    -   É possível filtrar a listagem por categoria ou buscar itens específicos pelo nome.
-    5. **Configurações e Novos Administradores (config.html):**
+    4. **Configurações e Novos Administradores (config):**
     -   Administradores autenticados podem cadastrar outros usuários administradores ou alterar senhas.
 
 4. ***Como o Sistema Funciona na Prática***
