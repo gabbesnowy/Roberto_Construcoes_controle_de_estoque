@@ -40,3 +40,11 @@
     3. **Mecanismo de Alertas (Dashboard):**
     -   O endpoint GET /dashboard/alertas verifica os produtos cuja quantidade <= quantidade_minima.
     -   Na interface do dashboard, esses produtos são destacados para alertar o gestor sobre itens com risco de desabastecimento.
+  
+| Nome          | Matrícula |
+|---------------|-----------|
+|Manoel Henrique| 01883036  |
+| Ana Gabriela  | 01888284  |
+| Clara Beatriz | 01895358  |
+| Miguel Marques| 01898398  |
+|Wilton Ferreira| 01904543  |
