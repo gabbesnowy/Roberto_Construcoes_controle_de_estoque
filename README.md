@@ -9,12 +9,11 @@
 
     1. **Acessar a Tela de Login:**
     -   Abra no navegador o arquivo da tela de login:
-    -   Caminho: app/frontend/pages/login.html (você pode dar dois cliques no arquivo ou usar a extensão Live Server do VS Code).
     2. **Primeiro Acesso (Setup Inicial):**
-    -   Se o banco estiver vazio e ainda não houver nenhum administrador criado, a API possui a rota especial POST /auth/setup para cadastrar o primeiro administrador (sem necessidade de token prévio). Isso pode ser feito via página ou diretamente pela documentação Swagger em http://localhost:8000/docs#/Autenticação/criar_primeiro_administrador_auth_setup_post.
+    -   Se o banco estiver vazio e ainda não houver nenhum administrador criado, a API possui a rota especial POST /auth/setup para cadastrar o primeiro administrador (sem necessidade de token prévio).
     -   Informe o administrador_nome e a senha.
     3. **Login:**
-    -   Na tela login.html, digite o nome de usuário e a senha cadastrados.
+    -   Na tela login, digite o nome de usuário e a senha cadastrados.
     -   Ao clicar em entrar, a aplicação armazena o token de sessão (JWT) e redireciona você para o Dashboard.
 
 3. ***Funcionalidades no Dia a Dia***
