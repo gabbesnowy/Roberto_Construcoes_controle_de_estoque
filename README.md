@@ -9,12 +9,11 @@
 
     1. **Acessar a Tela de Login:**
     -   Abra no navegador o arquivo da tela de login:
-    -   Caminho: app/frontend/pages/login.html (você pode dar dois cliques no arquivo ou usar a extensão Live Server do VS Code).
     2. **Primeiro Acesso (Setup Inicial):**
-    -   Se o banco estiver vazio e ainda não houver nenhum administrador criado, a API possui a rota especial POST /auth/setup para cadastrar o primeiro administrador (sem necessidade de token prévio). Isso pode ser feito via página ou diretamente pela documentação Swagger em http://localhost:8000/docs#/Autenticação/criar_primeiro_administrador_auth_setup_post.
+    -   Se o banco estiver vazio e ainda não houver nenhum administrador criado, a API possui a rota especial POST /auth/setup para cadastrar o primeiro administrador (sem necessidade de token prévio).
     -   Informe o administrador_nome e a senha.
     3. **Login:**
-    -   Na tela login.html, digite o nome de usuário e a senha cadastrados.
+    -   Na tela login, digite o nome de usuário e a senha cadastrados.
     -   Ao clicar em entrar, a aplicação armazena o token de sessão (JWT) e redireciona você para o Dashboard.
 
 3. ***Funcionalidades no Dia a Dia***
@@ -27,9 +26,7 @@
     3. **Painel de Alertas de Reposição (Estoque Baixo):**
     -   O sistema compara automaticamente se quantidade <= quantidade_minima.
     -   Quando o estoque atinge esse nível crítico, o produto entra na lista de alertas com destaque visual, avisando que é hora de reabastecer.
-    4. **Filtros e Busca:**
-    -   É possível filtrar a listagem por categoria ou buscar itens específicos pelo nome.
-    5. **Configurações e Novos Administradores (config.html):**
+    4. **Configurações e Novos Administradores (config):**
     -   Administradores autenticados podem cadastrar outros usuários administradores ou alterar senhas.
 
 4. ***Como o Sistema Funciona na Prática***
@@ -43,3 +40,12 @@
     3. **Mecanismo de Alertas (Dashboard):**
     -   O endpoint GET /dashboard/alertas verifica os produtos cuja quantidade <= quantidade_minima.
     -   Na interface do dashboard, esses produtos são destacados para alertar o gestor sobre itens com risco de desabastecimento.
+  
+| Nome          | Matrícula |
+|---------------|-----------|
+|Manoel Henrique| 01883036  |
+| Ana Gabriela  | 01888284  |
+| Clara Beatriz | 01895358  |
+| Miguel Marques| 01898398  |
+|Wilton Ferreira| 01904543  |
+-----------------------------
