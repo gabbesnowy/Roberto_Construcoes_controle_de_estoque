@@ -12,6 +12,7 @@ dependencies = [
     "jinja2",
     "python-dotenv",
     "psycopg2-binary",
+    psycopg[binary],
 ]
 
 [tool.vercel]

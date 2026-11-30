@@ -6,6 +6,7 @@
 -- MIGRATION 001: tabela administradores
 -- senha e uma variavel que tera hash
 
+
 CREATE TABLE administradores (
     administrador_id SMALLINT GENERATED ALWAYS AS IDENTITY,
     administrador_nome VARCHAR(30) NOT NULL,
@@ -17,7 +18,6 @@ CREATE TABLE administradores (
     CONSTRAINT uq_administrador_nome
         UNIQUE (administrador_nome)
 );
-
 
 -- MIGRATION 002: tabela categorias
 -- Somente armazena a categoria do item. Nova categoria = novo INSERT.
