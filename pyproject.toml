@@ -14,6 +14,8 @@ dependencies = [
     "pwdlib[argon2]>=0.3.1,<1.0",
     "pyjwt>=2.15.0,<3.0",
     "python-multipart>=0.0.31,<1.0",
+    "psycopg[binary]",
+    "pyjwt>=2.15.0,<3.0",
 ]
 
 [tool.vercel]

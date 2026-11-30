@@ -1,5 +1,5 @@
 # API / servidor
-fastapi[standard]>=0.115,<1.0
+fastapi>=0.115,<1.0
 starlette>=1.0.1             
 uvicorn[standard]>=0.32,<1.0
 mangum>=0.19,<1.0
