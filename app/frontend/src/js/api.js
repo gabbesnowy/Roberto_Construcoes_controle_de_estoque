@@ -1,5 +1,10 @@
 // Cliente HTTP compartilhado pelo frontend
-const API_BASE = window.RCCDE_API_BASE || 'http://localhost:8000'; // TROCAR DEPOIS, ISSO EXISTE POR TESTES TESTES TESTES
+const API_BASE = window.RCCDE_API_BASE || (
+  (window.location.protocol === 'file:' ||
+   (window.location.hostname === 'localhost' && window.location.port !== '8000'))
+    ? 'http://localhost:8000'
+    : ''
+);
 const TOKEN_KEY = 'rccde_access_token'; // >:((((((()))))))
 
 // Salva jwt no cache do navegador
